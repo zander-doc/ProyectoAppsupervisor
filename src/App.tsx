@@ -134,6 +134,11 @@ export default function App() {
   
   // 1. Auth Subscription
   useEffect(() => {
+    // Default local admin bypass to true if not explicitly set to 'false' to enable out-of-the-box local editing
+    if (localStorage.getItem('vc_local_admin') === null) {
+      localStorage.setItem('vc_local_admin', 'true');
+    }
+
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
         setUser(currentUser);

@@ -44,11 +44,12 @@ export default function CanvasTab({ items, onUpdateItems }: CanvasTabProps) {
       <div className="bg-slate-800/60 border border-slate-700 rounded-none p-5 mb-4">
         <h3 className="font-display font-semibold text-lg text-white flex items-center gap-2 mb-2">
           <Icons.Info className="w-5 h-5 text-orange-500" />
-          Lienzo de Gestión del Proyecto (Project Canvas)
+          <span>Lienzo de Gestión del Proyecto (Project Canvas)</span>
         </h3>
         <p className="text-slate-300 text-sm leading-relaxed">
-          Este lienzo representa la espina dorsal estratégica de la obra para la 
-          <strong> Capilla de Villa de Cura</strong>. Haz clic en cualquiera de los bloques de abajo para inspeccionar sus detalles, realizar modificaciones en tiempo real o agregar especificaciones para la reunión de de equipo.
+          <span>Este lienzo representa la espina dorsal estratégica de la obra para la </span>
+          <strong className="text-white">Capilla de Villa de Cura</strong>
+          <span>. Haz clic en cualquiera de los bloques de abajo para inspeccionar sus detalles, realizar modificaciones en tiempo real o agregar especificaciones para la reunión de de equipo.</span>
         </p>
       </div>
 
@@ -64,11 +65,19 @@ export default function CanvasTab({ items, onUpdateItems }: CanvasTabProps) {
           }
 
           return (
-            <button
+            <div
               key={item.id}
               id={`canvas-block-${item.id}`}
+              role="button"
+              tabIndex={0}
               onClick={() => handleSelectBlock(item)}
-              className={`text-left bg-slate-800/40 ${borderClass} hover:border-orange-500 hover:bg-slate-800/70 transition-all duration-300 rounded-none p-5 flex flex-col justify-between group min-h-[18rem] md:min-h-[19.5rem] h-auto pb-5 relative focus:outline-none`}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleSelectBlock(item);
+                }
+              }}
+              className={`text-left bg-slate-800/40 ${borderClass} hover:border-orange-500 hover:bg-slate-800/70 transition-all duration-300 rounded-none p-5 flex flex-col justify-between group min-h-[18rem] md:min-h-[19.5rem] h-auto pb-5 relative cursor-pointer focus:outline-none`}
             >
               <div className="w-full">
                 <div className="flex items-center justify-between mb-4">
@@ -76,7 +85,7 @@ export default function CanvasTab({ items, onUpdateItems }: CanvasTabProps) {
                     <CanvasIcon name={item.icon} className="w-5 h-5" />
                   </div>
                   <span className="text-xs font-mono font-medium text-slate-400 bg-slate-900 px-2 py-0.5 rounded-none">
-                    Bloque {item.id.toUpperCase()}
+                    <span>Bloque {item.id.toUpperCase()}</span>
                   </span>
                 </div>
                 <h4 className="font-display font-black text-white text-sm tracking-wide mb-3 group-hover:text-orange-400 transition-colors uppercase">
@@ -95,7 +104,7 @@ export default function CanvasTab({ items, onUpdateItems }: CanvasTabProps) {
                 <span>INSPECCIONAR BLOQUE</span>
                 <Icons.ChevronRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
               </div>
-            </button>
+            </div>
           );
         })}
       </div>
@@ -112,7 +121,7 @@ export default function CanvasTab({ items, onUpdateItems }: CanvasTabProps) {
                 </div>
                 <div>
                   <p className="text-xs font-mono text-orange-500 uppercase tracking-widest font-bold">
-                    Lienzo de Proyecto • Bloque {selectedItem.id}
+                    <span>Lienzo de Proyecto • Bloque {selectedItem.id}</span>
                   </p>
                   <h3 className="font-display font-black text-lg uppercase tracking-tight">{selectedItem.title}</h3>
                 </div>
@@ -128,11 +137,13 @@ export default function CanvasTab({ items, onUpdateItems }: CanvasTabProps) {
             {/* Cuerpo del Modal */}
             <div className="p-6 space-y-6 max-h-[60vh] overflow-y-auto">
               {isEditing ? (
-                <div className="space-y-3">
-                  <label className="block text-sm font-semibold text-slate-350">
+                <div key="canvas-editing-container" className="space-y-3">
+                  <label htmlFor="canvas-edit-textarea" className="block text-sm font-semibold text-slate-350">
                     Modificar contenido (un elemento por línea):
                   </label>
                   <textarea
+                    id="canvas-edit-textarea"
+                    name="canvasEditContent"
                     rows={8}
                     className="w-full p-4 bg-slate-950 border border-slate-700 text-slate-100 rounded-none font-mono text-sm focus:ring-1 focus:ring-orange-500 focus:border-orange-500 focus:outline-none"
                     value={editingContent}
@@ -144,13 +155,13 @@ export default function CanvasTab({ items, onUpdateItems }: CanvasTabProps) {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div key="canvas-viewing-container" className="space-y-4">
                   <p className="text-sm text-slate-400 italic">
                     Aspectos incluidos en la planificación del equipo para este bloque:
                   </p>
                   <ul className="space-y-3">
                     {selectedItem.content.map((point, index) => (
-                      <li key={index} className="flex items-start gap-3 bg-slate-800/50 p-3 rounded-none border border-slate-700">
+                      <li key={`point-${index}`} className="flex items-start gap-3 bg-slate-800/50 p-3 rounded-none border border-slate-700">
                         <div className="mt-1 p-1 bg-orange-500/10 text-orange-500 shrink-0">
                           <Icons.Check className="w-3.5 h-3.5 font-bold" />
                         </div>

@@ -206,10 +206,12 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
 
             <form onSubmit={handleAddMaterial} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
+                <label htmlFor="material-name-input" className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
                   Nombre del Insumo / Equipo
                 </label>
                 <input
+                  id="material-name-input"
+                  name="materialName"
                   type="text"
                   required
                   placeholder="Ej: Sofito de PVC color blanco"
@@ -220,10 +222,12 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
+                <label htmlFor="material-quantity-input" className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
                   Cantidad / Volumen
                 </label>
                 <input
+                  id="material-quantity-input"
+                  name="materialQuantity"
                   type="text"
                   required
                   placeholder="Ej: 45 láminas"
@@ -235,10 +239,12 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
+                  <label htmlFor="material-provider-select" className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
                     Proveedor Responsable
                   </label>
                   <select
+                    id="material-provider-select"
+                    name="materialProvider"
                     className="w-full p-3 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
                     value={provider}
                     onChange={(e) => setProvider(e.target.value as 'OyM' | 'Procesos Propios')}
@@ -249,10 +255,12 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
+                  <label htmlFor="material-criticality-select" className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
                     Criticidad en Ruta
                   </label>
                   <select
+                    id="material-criticality-select"
+                    name="materialCriticality"
                     className="w-full p-3 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
                     value={criticality}
                     onChange={(e) => setCriticality(e.target.value as 'Alta' | 'Media' | 'Baja')}
