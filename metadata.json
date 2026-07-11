@@ -1,0 +1,6 @@
+{
+  "name": "Project Canvas - Capilla Villa de Cura",
+  "description": "Lienzo interactivo de gestión y simulador de obra para la Capilla de Villa de Cura. Permite coordinar cuadrillas de trabajo, gestionar riesgos climáticos, monitorear el cronograma de 45 días y verificar criterios de aceptación.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

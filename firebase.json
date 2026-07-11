@@ -1,0 +1,8 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-projectcanvascap-174c2d0c-e88a-4de6-8d52-7a67327928ca",
+      "rules": "firestore.rules"
+    }
+  ]
+}
