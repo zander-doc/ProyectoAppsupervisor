@@ -82,7 +82,7 @@ export default function RisksTab({
   return (
     <div className="space-y-6" id="risks-tab">
       {/* 1. Matriz y Registro de Riesgos */}
-      <div className="bg-slate-900 border border-slate-800 rounded-none p-6 shadow-sm space-y-6">
+      <div className="bg-dark-900 border border-slate-800 rounded-none p-6 shadow-sm space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 className="font-display font-black text-lg text-white uppercase tracking-tight">
@@ -94,7 +94,7 @@ export default function RisksTab({
           </div>
           <button
             onClick={() => setShowAddRisk(true)}
-            className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider flex items-center gap-2 transition-colors self-start"
+            className="px-4 py-2 bg-primary hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider flex items-center gap-2 transition-colors self-start"
           >
             <Plus className="w-4 h-4" />
             Declarar Nuevo Riesgo
@@ -122,7 +122,7 @@ export default function RisksTab({
                         ? 'bg-red-950 text-red-400 border-red-900'
                         : risk.probability === 'Media'
                         ? 'bg-amber-950 text-amber-400 border-amber-900'
-                        : 'bg-slate-950 text-slate-450 border-slate-800'
+                        : 'bg-slate-950 text-slate-400 border-slate-800'
                     }`}>
                       Prob: {risk.probability}
                     </span>
@@ -131,7 +131,7 @@ export default function RisksTab({
                         ? 'bg-red-950 text-red-400 border-red-900'
                         : risk.impact === 'Media'
                         ? 'bg-amber-950 text-amber-400 border-amber-900'
-                        : 'bg-slate-950 text-slate-450 border-slate-800'
+                        : 'bg-slate-950 text-slate-400 border-slate-800'
                     }`}>
                       Imp: {risk.impact}
                     </span>
@@ -143,8 +143,8 @@ export default function RisksTab({
                   </h4>
                   <p className="text-slate-400 text-xs leading-relaxed mb-4">{risk.description}</p>
 
-                  <div className="bg-slate-950/80 border border-slate-850 rounded-none p-3 space-y-1">
-                    <span className="text-[9px] font-mono text-orange-500 uppercase tracking-wider font-bold">
+                  <div className="bg-slate-950/80 border border-dark-850 rounded-none p-3 space-y-1">
+                    <span className="text-[9px] font-mono text-primary uppercase tracking-wider font-bold">
                       Estrategia de Mitigación:
                     </span>
                     <p className="text-[11px] text-slate-300 leading-normal italic">
@@ -172,8 +172,8 @@ export default function RisksTab({
                     onClick={() => handleToggleMitigate(risk.id)}
                     className={`px-3 py-1.5 rounded-none text-[10px] font-mono font-black uppercase tracking-wider transition-colors ${
                       isMitigated
-                        ? 'bg-slate-950 text-slate-400 border border-slate-850 hover:bg-slate-800'
-                        : 'bg-orange-600 text-white hover:bg-orange-700'
+                        ? 'bg-slate-950 text-slate-400 border border-dark-850 hover:bg-dark-800'
+                        : 'bg-primary text-white hover:bg-orange-700'
                     }`}
                   >
                     {isMitigated ? 'Desactivar Control' : 'Activar Mitigación'}
@@ -186,9 +186,9 @@ export default function RisksTab({
       </div>
 
       {/* 2. Criterios de Aceptación y Marcas */}
-      <div className="bg-slate-900 border border-slate-800 rounded-none p-6">
+      <div className="bg-dark-900 border border-slate-800 rounded-none p-6">
         <div className="flex items-center gap-2 mb-4 border-b border-slate-800 pb-4">
-          <Award className="w-5 h-5 text-orange-500" />
+          <Award className="w-5 h-5 text-primary" />
           <div>
             <h3 className="font-display font-black text-lg text-white uppercase tracking-tight">
               Protocolo de Inspección y Criterios de Aceptación
@@ -217,7 +217,7 @@ export default function RisksTab({
                 </div>
 
                 {/* Progress bar inside categories */}
-                <div className="h-1.5 w-full bg-slate-950 rounded-none overflow-hidden border border-slate-850">
+                <div className="h-1.5 w-full bg-slate-950 rounded-none overflow-hidden border border-dark-850">
                   <div
                     className="h-full bg-orange-500 transition-all duration-500"
                     style={{ width: `${progressPct}%` }}
@@ -232,13 +232,13 @@ export default function RisksTab({
                       className={`w-full text-left p-3 rounded-none border flex items-start gap-3 transition-all cursor-pointer ${
                         item.verified
                           ? 'border-emerald-900 bg-emerald-950/20 text-slate-200 hover:bg-emerald-950/30'
-                          : 'border-slate-800 bg-slate-950/40 text-slate-450 hover:border-slate-700'
+                          : 'border-slate-800 bg-slate-950/40 text-slate-400 hover:border-dark-800'
                       }`}
                     >
                       <div className={`mt-0.5 p-1 rounded-none shrink-0 border ${
                         item.verified
-                          ? 'bg-emerald-950 text-emerald-450 border-emerald-900'
-                          : 'bg-slate-900 text-slate-550 border-slate-800'
+                          ? 'bg-emerald-950 text-emerald-400 border-emerald-900'
+                          : 'bg-dark-900 text-slate-500 border-slate-800'
                       }`}>
                         {item.verified ? (
                           <CheckSquare className="w-3.5 h-3.5" />
@@ -258,13 +258,13 @@ export default function RisksTab({
 
       {/* Modal para declarar nuevo riesgo */}
       {showAddRisk && (
-        <div className="fixed inset-0 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in">
-          <div className="bg-slate-900 rounded-none max-w-lg w-full shadow-2xl overflow-hidden border border-slate-800 animate-scale-up">
-            <div className="bg-slate-850 text-white p-5 flex items-center justify-between border-b border-slate-800">
+        <div className="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+          <div className="bg-dark-900 rounded-none max-w-lg w-full shadow-2xl overflow-hidden border border-slate-800 animate-scale-up">
+            <div className="bg-dark-850 text-white p-5 flex items-center justify-between border-b border-slate-800">
               <h3 className="font-display font-black text-lg uppercase tracking-tight">Declarar Nuevo Riesgo Preventivo</h3>
               <button
                 onClick={() => setShowAddRisk(false)}
-                className="text-slate-400 hover:text-white p-1 hover:bg-slate-800 transition-colors text-xl font-bold"
+                className="text-slate-400 hover:text-white p-1 hover:bg-dark-800 transition-colors text-xl font-bold"
               >
                 &times;
               </button>
@@ -279,7 +279,7 @@ export default function RisksTab({
                   type="text"
                   required
                   placeholder="Ej: Deslizamiento o saturación de suelo en excavación de drenaje"
-                  className="w-full p-3 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                  className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
                   value={newRiskTitle}
                   onChange={(e) => setNewRiskTitle(e.target.value)}
                 />
@@ -293,7 +293,7 @@ export default function RisksTab({
                   required
                   placeholder="Ej: Socavación de bases adyacentes a la tapia exterior por exceso de agua de lluvia acumulada."
                   rows={2}
-                  className="w-full p-3 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                  className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
                   value={newRiskDesc}
                   onChange={(e) => setNewRiskDesc(e.target.value)}
                 />
@@ -307,7 +307,7 @@ export default function RisksTab({
                   required
                   placeholder="Ej: Colocar camisas de encofrado perdidas y bombear agua acumulada con achique portátil."
                   rows={2}
-                  className="w-full p-3 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                  className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
                   value={newRiskMitigation}
                   onChange={(e) => setNewRiskMitigation(e.target.value)}
                 />
@@ -319,7 +319,7 @@ export default function RisksTab({
                     Probabilidad de Ocurrencia
                   </label>
                   <select
-                    className="w-full p-3 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                    className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
                     value={newRiskProb}
                     onChange={(e) => setNewRiskProb(e.target.value as 'Baja' | 'Media' | 'Alta')}
                   >
@@ -334,7 +334,7 @@ export default function RisksTab({
                     Impacto en el Plazo/Presupuesto
                   </label>
                   <select
-                    className="w-full p-3 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                    className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
                     value={newRiskImpact}
                     onChange={(e) => setNewRiskImpact(e.target.value as 'Baja' | 'Media' | 'Alta')}
                   >
@@ -349,13 +349,13 @@ export default function RisksTab({
                 <button
                   type="button"
                   onClick={() => setShowAddRisk(false)}
-                  className="px-4 py-2 border border-slate-700 rounded-none text-xs font-mono uppercase font-bold text-slate-400 hover:bg-slate-800 transition-colors"
+                  className="px-4 py-2 border border-dark-800 rounded-none text-xs font-mono uppercase font-bold text-slate-400 hover:bg-dark-800 transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider transition-colors"
+                  className="px-5 py-2.5 bg-primary hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider transition-colors"
                 >
                   Registrar Riesgo
                 </button>

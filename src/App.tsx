@@ -18,6 +18,8 @@ import MaterialsTab from './components/MaterialsTab';
 import DailyLogTab from './components/DailyLogTab';
 import ManualTab from './components/ManualTab';
 import ExportFichaModal from './components/ExportFichaModal';
+import Sidebar, { TabKey } from './components/Sidebar';
+import { Menu } from 'lucide-react';
 
 // Firebase & DB
 import { onAuthStateChanged, User, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
@@ -127,8 +129,12 @@ export default function App() {
   const [signatureInput, setSignatureInput] = useState('');
 
   // Tab and modal controls
-  const [activeTab, setActiveTab] = useState<'canvas' | 'timeline' | 'weather' | 'risks' | 'materials' | 'logs' | 'manual'>('canvas');
+  const [activeTab, setActiveTab] = useState<TabKey>('canvas');
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+
+  // Sidebar controls
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarMobileOpen, setSidebarMobileOpen] = useState(false);
 
   // --- SYNC EFFECTS ---
   
@@ -451,14 +457,25 @@ export default function App() {
   if (isDbLoading) {
     return (
       <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-200">
-        <Loader2 className="w-12 h-12 text-orange-500 animate-spin mb-4" />
+        <Loader2 className="w-12 h-12 text-primary animate-spin mb-4" />
         <p className="font-mono text-xs uppercase tracking-widest text-slate-400">Cargando base de datos Firestore de Obras...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 font-sans text-slate-200 flex flex-col antialiased">
+    <div className="min-h-screen bg-dark-950 font-sans text-slate-200 flex antialiased overflow-hidden">
+      <Sidebar
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
+        mobileOpen={sidebarMobileOpen}
+        onToggleMobile={() => setSidebarMobileOpen(!sidebarMobileOpen)}
+        logsCount={logs.length}
+      />
+
+      <div className="flex-1 flex flex-col min-w-0">
       {/* Barra de Notificaciones y Clima Global */}
       {weather === 'Rainy' && (
         <div className="bg-red-600 text-white py-2 px-4 text-xs font-bold font-display text-center flex items-center justify-center gap-2 animate-pulse z-20 shadow-md">
@@ -469,15 +486,24 @@ export default function App() {
 
 
       {/* Header Superior Principal */}
-      <header className="bg-slate-900 text-slate-200 border-b border-slate-800 shadow-xl p-6">
+      <header className="bg-dark-900 text-slate-200 border-b border-dark-800 shadow-xl p-4 sm:p-6">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-4">
             <div className="flex flex-col">
-              <span className="text-orange-500 font-bold tracking-widest text-xs uppercase mb-1 font-mono">
-                Project Canvas v1.2 — Multi-Obra Real-Time
-              </span>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setSidebarMobileOpen(!sidebarMobileOpen)}
+                  className="lg:hidden p-2 -ml-2 text-slate-400 hover:text-white hover:bg-dark-800 rounded-md transition-colors"
+                  aria-label="Abrir menú"
+                >
+                  <Menu className="w-5 h-5" />
+                </button>
+                <span className="text-primary font-bold tracking-widest text-xs uppercase mb-1 font-mono">
+                  Project Canvas v2.0 — Multi-Obra Real-Time
+                </span>
+              </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tighter leading-none font-display flex items-center gap-2 uppercase">
-                <Target className="w-8 h-8 text-orange-500 shrink-0" />
+                <Target className="w-8 h-8 text-primary shrink-0" />
                 {activeObra?.name || 'REHABILITACIÓN CAPILLA VILLA DE CURA'}
               </h1>
               <p className="text-slate-400 text-sm mt-2 max-w-xl">
@@ -487,19 +513,19 @@ export default function App() {
 
             <div className="flex flex-wrap gap-6 items-center">
               {/* Plazo de Obra */}
-              <div className="text-center border-r border-slate-700 pr-6">
+              <div className="text-center border-r border-dark-800 pr-6">
                 <p className="text-[10px] uppercase text-slate-500 font-black tracking-wider mb-1">Plazo de Obra</p>
-                <div className="bg-orange-600 text-white px-3 py-1 text-xl font-black rounded-none uppercase">{activeObra?.deadline || '45 DÍAS'}</div>
+                <div className="bg-primary text-white px-3 py-1 text-xl font-black rounded-none uppercase">{activeObra?.deadline || '45 DÍAS'}</div>
               </div>
 
               {/* Hito Actual */}
-              <div className="text-center border-r border-slate-700 pr-6">
+              <div className="text-center border-r border-dark-800 pr-6">
                 <p className="text-[10px] uppercase text-slate-500 font-black tracking-wider mb-1">Día Transcurrido</p>
                 <p className="text-lg text-white font-bold font-mono">Día {currentDay} / {activeObra?.deadline.replace(/[^0-9]/g, '') || '45'}</p>
               </div>
 
               {/* Firma del Ingeniero */}
-              <div className="bg-slate-800/80 border border-slate-700 p-2.5 flex items-center gap-3">
+              <div className="bg-dark-800/80 border border-dark-800 p-2.5 flex items-center gap-3">
                 <div className="p-2 bg-orange-500/10 text-orange-400">
                   <UserCheck className="w-5 h-5" />
                 </div>
@@ -509,13 +535,13 @@ export default function App() {
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <input
                         type="text"
-                        className="bg-slate-900 border border-slate-600 px-2 py-0.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500 font-bold font-mono"
+                        className="bg-dark-900 border border-slate-600 px-2 py-0.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500 font-bold font-mono"
                         value={signatureInput}
                         onChange={(e) => setSignatureInput(e.target.value)}
                       />
                       <button
                         onClick={handleSaveSignature}
-                        className="p-1 bg-orange-600 text-white hover:bg-orange-700 transition-colors"
+                        className="p-1 bg-primary text-white hover:bg-orange-700 transition-colors"
                       >
                         <Check className="w-3.5 h-3.5" />
                       </button>
@@ -544,7 +570,7 @@ export default function App() {
               {/* Botón de Exportación de Ficha Técnica OyM */}
               <button
                 onClick={() => setIsExportModalOpen(true)}
-                className="bg-orange-600 hover:bg-orange-700 active:scale-95 text-white p-3 px-4 font-mono text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-md transition-all border border-orange-500 cursor-pointer rounded-none self-stretch"
+                className="bg-primary hover:bg-orange-700 active:scale-95 text-white p-3 px-4 font-mono text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-md transition-all border border-orange-500 cursor-pointer rounded-none self-stretch"
                 title="Generar Ficha Técnica para Inspección de OyM"
               >
                 <FileSpreadsheet className="w-4.5 h-4.5" />
@@ -556,7 +582,7 @@ export default function App() {
       </header>
 
       {/* Barra de Gestión de Obras y Autenticación */}
-      <div className="bg-slate-900 border-b border-slate-800 py-3.5 px-6 shrink-0 relative z-10 shadow-sm">
+      <div className="bg-dark-900 border-b border-slate-800 py-3.5 px-6 shrink-0 relative z-10 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           
           {/* Lado Izquierdo: Selector de Obra y Botones de Creación/Edición */}
@@ -586,7 +612,7 @@ export default function App() {
                 }
                 setShowNewObraModal(true);
               }}
-              className="flex items-center gap-1 bg-slate-950 border border-slate-800 hover:bg-slate-800 text-orange-400 hover:text-orange-300 px-3 py-1.5 text-xs font-mono uppercase tracking-wider font-bold transition-all"
+              className="flex items-center gap-1 bg-slate-950 border border-slate-800 hover:bg-dark-800 text-orange-400 hover:text-orange-300 px-3 py-1.5 text-xs font-mono uppercase tracking-wider font-bold transition-all"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Nueva Obra</span>
@@ -600,7 +626,7 @@ export default function App() {
                 }
                 handleOpenEditModal();
               }}
-              className="flex items-center gap-1 bg-slate-950 border border-slate-800 hover:bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 text-xs font-mono uppercase tracking-wider font-bold transition-all"
+              className="flex items-center gap-1 bg-slate-950 border border-slate-800 hover:bg-dark-800 text-slate-300 hover:text-white px-3 py-1.5 text-xs font-mono uppercase tracking-wider font-bold transition-all"
             >
               <Settings className="w-3.5 h-3.5" />
               <span>Configurar Obra</span>
@@ -631,7 +657,7 @@ export default function App() {
                 
                 <button
                   onClick={handleSignOut}
-                  className="bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white p-1 px-2.5 text-[10px] font-mono uppercase tracking-wider border border-slate-800 hover:border-slate-700 transition-colors cursor-pointer"
+                  className="bg-dark-900 hover:bg-dark-800 text-slate-400 hover:text-white p-1 px-2.5 text-[10px] font-mono uppercase tracking-wider border border-slate-800 hover:border-dark-800 transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-1">
                     <LogOut className="w-3 h-3" />
@@ -643,14 +669,14 @@ export default function App() {
               <div className="relative">
                 <button
                   onClick={() => setShowAuthDropdown(!showAuthDropdown)}
-                  className="bg-orange-600/10 hover:bg-orange-600/20 text-orange-400 border border-orange-500/30 hover:border-orange-500 px-4 py-1.5 text-xs font-mono uppercase tracking-widest font-black flex items-center gap-1.5 transition-all"
+                  className="bg-primary/10 hover:bg-primary/20 text-orange-400 border border-orange-500/30 hover:border-orange-500 px-4 py-1.5 text-xs font-mono uppercase tracking-widest font-black flex items-center gap-1.5 transition-all"
                 >
                   <LogIn className="w-3.5 h-3.5" />
                   <span>Iniciar Sesión de Administrador</span>
                 </button>
 
                 {showAuthDropdown && (
-                  <div className="absolute right-0 mt-2 w-80 bg-slate-900 border border-slate-800 shadow-2xl p-4 text-slate-200 z-50">
+                  <div className="absolute right-0 mt-2 w-80 bg-dark-900 border border-slate-800 shadow-2xl p-4 text-slate-200 z-50">
                     <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-orange-400 mb-3 pb-1.5 border-b border-slate-800 flex items-center gap-1">
                       <Lock className="w-3.5 h-3.5" /> Acceso Administrativo
                     </h3>
@@ -688,14 +714,14 @@ export default function App() {
                       <div className="grid grid-cols-2 gap-2 pt-1">
                         <button
                           type="submit"
-                          className="bg-orange-600 hover:bg-orange-700 text-white font-mono text-[10px] font-bold uppercase tracking-wider py-2 transition-colors cursor-pointer"
+                          className="bg-primary hover:bg-orange-700 text-white font-mono text-[10px] font-bold uppercase tracking-wider py-2 transition-colors cursor-pointer"
                         >
                           Entrar
                         </button>
                         <button
                           type="button"
                           onClick={(e) => handleAuthSubmit(e, true)}
-                          className="bg-slate-800 hover:bg-slate-750 text-slate-300 font-mono text-[10px] py-2 font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                          className="bg-dark-800 hover:bg-slate-700 text-slate-300 font-mono text-[10px] py-2 font-bold uppercase tracking-wider transition-colors cursor-pointer"
                         >
                           Registrar
                         </button>
@@ -748,7 +774,7 @@ export default function App() {
                       <ShieldCheck className="w-4 h-4 text-slate-950 animate-pulse" />
                       <span>Acceso Administrador Local (1 Clic)</span>
                     </button>
-                    <p className="text-[8px] text-slate-400 font-mono mt-2 leading-relaxed bg-slate-900/80 p-2 border border-slate-800 rounded">
+                    <p className="text-[8px] text-slate-400 font-mono mt-2 leading-relaxed bg-dark-900/80 p-2 border border-slate-800 rounded">
                       ⚠️ <strong>Bypass de Restricciones Firebase:</strong> El entorno sandbox restringe la activación de proveedores y dominios (error `unauthorized-domain` / `operation-not-allowed`). 
                       <br/>
                       Haga clic en <strong>"Acceso Administrador Local"</strong> para iniciar sesión al instante con la cuenta `zander11115@gmail.com` de forma local. Hemos adaptado las reglas de la base de datos para permitirle realizar todas las ediciones de forma transparente y segura sin depender de Firebase Auth.
@@ -764,15 +790,15 @@ export default function App() {
 
 
       {/* Panel de KPIs Generales */}
-      <section className="bg-slate-900/40 text-slate-200 py-6 border-b border-slate-800 relative overflow-hidden shrink-0">
+      <section className="bg-dark-900/40 text-slate-200 py-6 border-b border-slate-800 relative overflow-hidden shrink-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             
             {/* KPI 1: Progreso Total */}
-            <div className="bg-slate-800/50 p-4 border-l-4 border-orange-500 flex flex-col justify-between">
+            <div className="bg-dark-800/50 p-4 border-l-4 border-orange-500 flex flex-col justify-between">
               <div className="flex items-center justify-between text-slate-400 mb-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Avance Físico</span>
-                <Activity className="w-4 h-4 text-orange-500" />
+                <Activity className="w-4 h-4 text-primary" />
               </div>
               <div className="mt-1">
                 <span className="font-display font-extrabold text-2xl text-white">{progressPct}%</span>
@@ -783,7 +809,7 @@ export default function App() {
             </div>
 
             {/* KPI 2: Días Transcurridos */}
-            <div className="bg-slate-800/50 p-4 border-l-4 border-slate-600 flex flex-col justify-between">
+            <div className="bg-dark-800/50 p-4 border-l-4 border-slate-600 flex flex-col justify-between">
               <div className="flex items-center justify-between text-slate-400 mb-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Plazo Restante</span>
                 <Calendar className="w-4 h-4 text-slate-400" />
@@ -797,7 +823,7 @@ export default function App() {
             </div>
 
             {/* KPI 3: Mano de Obra Activa */}
-            <div className="bg-slate-800/50 p-4 border-l-4 border-slate-600 flex flex-col justify-between">
+            <div className="bg-dark-800/50 p-4 border-l-4 border-slate-600 flex flex-col justify-between">
               <div className="flex items-center justify-between text-slate-400 mb-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Mano de Obra</span>
                 <Users className="w-4 h-4 text-slate-400" />
@@ -809,7 +835,7 @@ export default function App() {
             </div>
 
             {/* KPI 4: Riesgos Activos */}
-            <div className="bg-slate-800/50 p-4 border-l-4 border-red-500 flex flex-col justify-between">
+            <div className="bg-dark-800/50 p-4 border-l-4 border-red-500 flex flex-col justify-between">
               <div className="flex items-center justify-between text-slate-400 mb-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider font-semibold text-red-400">Riesgos Críticos</span>
                 <AlertTriangle className="w-4 h-4 text-red-500 animate-pulse" />
@@ -825,7 +851,7 @@ export default function App() {
             </div>
 
             {/* KPI 5: Control de Calidad */}
-            <div className="bg-slate-800/50 p-4 border-l-4 border-slate-600 flex flex-col justify-between col-span-2 md:col-span-1">
+            <div className="bg-dark-800/50 p-4 border-l-4 border-slate-600 flex flex-col justify-between col-span-2 md:col-span-1">
               <div className="flex items-center justify-between text-slate-400 mb-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Criterios OyM</span>
                 <Award className="w-4 h-4 text-slate-400" />
@@ -842,101 +868,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* Navegación de Pestañas / Tabs */}
-      <nav className="bg-slate-900 border-b border-slate-800 sticky top-0 z-10 shrink-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto">
-          <div className="flex space-x-1 py-3 min-w-max">
-            
-            <button
-              onClick={() => setActiveTab('canvas')}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-widest transition-all cursor-pointer rounded-none border-b-2 ${
-                activeTab === 'canvas'
-                  ? 'bg-slate-800 text-white border-orange-500'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50 border-transparent'
-              }`}
-            >
-              <Target className="w-4 h-4 text-orange-500" />
-              [01] CANVAS
-            </button>
-
-            <button
-              onClick={() => setActiveTab('timeline')}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-widest transition-all cursor-pointer rounded-none border-b-2 ${
-                activeTab === 'timeline'
-                  ? 'bg-slate-800 text-white border-orange-500'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50 border-transparent'
-              }`}
-            >
-              <Calendar className="w-4 h-4 text-orange-500" />
-              [02] CRONOGRAMA
-            </button>
-
-            <button
-              onClick={() => setActiveTab('weather')}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-widest transition-all cursor-pointer rounded-none border-b-2 ${
-                activeTab === 'weather'
-                  ? 'bg-slate-800 text-white border-orange-500'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50 border-transparent'
-              }`}
-            >
-              <CloudRain className="w-4 h-4 text-orange-500" />
-              [03] CLIMA Y CUADRILLAS
-            </button>
-
-            <button
-              onClick={() => setActiveTab('risks')}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-widest transition-all cursor-pointer rounded-none border-b-2 ${
-                activeTab === 'risks'
-                  ? 'bg-slate-800 text-white border-orange-500'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50 border-transparent'
-              }`}
-            >
-              <AlertTriangle className="w-4 h-4 text-orange-500" />
-              [04] RIESGOS Y OYM
-            </button>
-
-            <button
-              onClick={() => setActiveTab('materials')}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-widest transition-all cursor-pointer rounded-none border-b-2 ${
-                activeTab === 'materials'
-                  ? 'bg-slate-800 text-white border-orange-500'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50 border-transparent'
-              }`}
-            >
-              <Package className="w-4 h-4 text-orange-500" />
-              [05] MATERIALES
-            </button>
-
-            <button
-              onClick={() => setActiveTab('logs')}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-widest transition-all cursor-pointer rounded-none border-b-2 ${
-                activeTab === 'logs'
-                  ? 'bg-slate-800 text-white border-orange-500'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50 border-transparent'
-              }`}
-            >
-              <BookOpen className="w-4 h-4 text-orange-500" />
-              [06] BITÁCORA ({logs.length})
-            </button>
-
-            <button
-              onClick={() => setActiveTab('manual')}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-widest transition-all cursor-pointer rounded-none border-b-2 ${
-                activeTab === 'manual'
-                  ? 'bg-slate-800 text-white border-orange-500'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/50 border-transparent'
-              }`}
-            >
-              <HelpCircle className="w-4 h-4 text-orange-500" />
-              [07] MANUAL DE USO
-            </button>
-
-          </div>
-        </div>
-      </nav>
-
       {/* Contenido Principal de Pestaña */}
-      <main className="flex-1 max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 w-full">
+      <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8 w-full">
         {activeTab === 'canvas' && (
           <CanvasTab items={canvasItems} onUpdateItems={handleUpdateCanvasItems} />
         )}
@@ -993,9 +926,9 @@ export default function App() {
       {/* Modal para Crear Nueva Obra */}
       {showNewObraModal && (
         <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-900 border border-slate-800 shadow-2xl p-6 w-full max-w-md animate-scale-in">
+          <div className="bg-dark-900 border border-slate-800 shadow-2xl p-6 w-full max-w-md animate-scale-in">
             <h3 className="text-sm font-bold font-mono uppercase tracking-wider text-orange-400 mb-4 pb-2 border-b border-slate-800 flex items-center gap-2">
-              <Plus className="w-5 h-5 text-orange-500" /> Registrar Nueva Obra / Proyecto
+              <Plus className="w-5 h-5 text-primary" /> Registrar Nueva Obra / Proyecto
             </h3>
             
             <form onSubmit={handleCreateObraSubmit} className="space-y-4">
@@ -1026,13 +959,13 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setShowNewObraModal(false)}
-                  className="bg-slate-800 hover:bg-slate-750 text-slate-300 font-mono text-xs py-2 px-4 transition-colors rounded-none cursor-pointer"
+                  className="bg-dark-800 hover:bg-slate-700 text-slate-300 font-mono text-xs py-2 px-4 transition-colors rounded-none cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="bg-orange-600 hover:bg-orange-700 text-white font-mono text-xs py-2 px-4 font-bold transition-colors rounded-none cursor-pointer"
+                  className="bg-primary hover:bg-orange-700 text-white font-mono text-xs py-2 px-4 font-bold transition-colors rounded-none cursor-pointer"
                 >
                   Crear Obra
                 </button>
@@ -1045,9 +978,9 @@ export default function App() {
       {/* Modal para Configurar Obra */}
       {showEditObraModal && (
         <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-900 border border-slate-800 shadow-2xl p-6 w-full max-w-md animate-scale-in">
+          <div className="bg-dark-900 border border-slate-800 shadow-2xl p-6 w-full max-w-md animate-scale-in">
             <h3 className="text-sm font-bold font-mono uppercase tracking-wider text-orange-400 mb-4 pb-2 border-b border-slate-800 flex items-center gap-2">
-              <Settings className="w-5 h-5 text-orange-500" /> Configuración de Obra
+              <Settings className="w-5 h-5 text-primary" /> Configuración de Obra
             </h3>
             
             <form onSubmit={handleEditObraSubmit} className="space-y-4">
@@ -1122,13 +1055,13 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setShowEditObraModal(false)}
-                  className="bg-slate-800 hover:bg-slate-750 text-slate-300 font-mono text-xs py-2 px-4 transition-colors rounded-none cursor-pointer"
+                  className="bg-dark-800 hover:bg-slate-700 text-slate-300 font-mono text-xs py-2 px-4 transition-colors rounded-none cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="bg-orange-600 hover:bg-orange-700 text-white font-mono text-xs py-2 px-4 font-bold transition-colors rounded-none cursor-pointer"
+                  className="bg-primary hover:bg-orange-700 text-white font-mono text-xs py-2 px-4 font-bold transition-colors rounded-none cursor-pointer"
                 >
                   Guardar Configuración
                 </button>
@@ -1140,7 +1073,7 @@ export default function App() {
 
       {/* Toast Flotante de Notificaciones Administrativas */}
       {adminToast && (
-        <div className="fixed bottom-6 right-6 bg-slate-900 border-l-4 border-amber-500 text-slate-100 p-4 max-w-sm z-50 shadow-2xl flex items-start gap-3 animate-bounce">
+        <div className="fixed bottom-6 right-6 bg-dark-900 border-l-4 border-amber-500 text-slate-100 p-4 max-w-sm z-50 shadow-2xl flex items-start gap-3 animate-bounce">
           <ShieldAlert className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
           <div>
             <p className="text-xs font-bold uppercase tracking-wider font-mono text-amber-500">Acceso Denegado</p>
@@ -1150,7 +1083,7 @@ export default function App() {
       )}
 
       {/* Footer de la Aplicación */}
-      <footer className="bg-slate-900 border-t border-slate-800 py-6 mt-12 shrink-0 text-slate-400">
+      <footer className="bg-dark-900 border-t border-slate-800 py-6 mt-12 shrink-0 text-slate-400">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono uppercase tracking-wider">
           <div>
             <span>Ubicación: Villa de Cura, Estado Aragua | Ente Supervisor: OyM (Ing. Andrid Martínez).</span>
@@ -1188,6 +1121,7 @@ export default function App() {
         verifiedCriteriaCount={verifiedCriteria}
         totalCriteriaCount={(qualityCriteria || []).length}
       />
+      </div>
     </div>
   );
 }

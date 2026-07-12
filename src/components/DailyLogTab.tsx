@@ -69,7 +69,7 @@ export default function DailyLogTab({ logs, onAddLog, tasks, currentDay }: Daily
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider flex items-center gap-2 shadow-sm transition-colors self-start"
+          className="px-4 py-2 bg-primary hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider flex items-center gap-2 shadow-sm transition-colors self-start"
         >
           {showForm ? (
             'Cerrar Formulario'
@@ -83,9 +83,9 @@ export default function DailyLogTab({ logs, onAddLog, tasks, currentDay }: Daily
 
       {/* Formulario de Registro */}
       {showForm && (
-        <form onSubmit={handleSubmit} className="bg-slate-900 border border-slate-800 rounded-none p-6 shadow-md space-y-4 animate-scale-up">
-          <div className="flex items-center gap-2 text-orange-500 font-display font-black text-sm mb-2 pb-2 border-b border-slate-800 uppercase tracking-wider">
-            <Sparkles className="w-5 h-5 text-orange-500" />
+        <form onSubmit={handleSubmit} className="bg-dark-900 border border-slate-800 rounded-none p-6 shadow-md space-y-4 animate-scale-up">
+          <div className="flex items-center gap-2 text-primary font-display font-black text-sm mb-2 pb-2 border-b border-slate-800 uppercase tracking-wider">
+            <Sparkles className="w-5 h-5 text-primary" />
             <span>Formulario del Reporte: Día {currentDay} del Proyecto</span>
           </div>
 
@@ -103,8 +103,8 @@ export default function DailyLogTab({ logs, onAddLog, tasks, currentDay }: Daily
                     onClick={() => setWeather(w)}
                     className={`p-3 rounded-none border text-xs font-mono font-bold uppercase flex flex-col items-center gap-1.5 transition-all ${
                       weather === w
-                        ? 'border-orange-500 bg-slate-800 text-white'
-                        : 'border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-750'
+                        ? 'border-orange-500 bg-dark-800 text-white'
+                        : 'border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-700'
                     }`}
                   >
                     {getWeatherIcon(w)}
@@ -127,11 +127,11 @@ export default function DailyLogTab({ logs, onAddLog, tasks, currentDay }: Daily
                     onClick={() => setTimeOfDay(t)}
                     className={`p-3 rounded-none border text-xs font-mono font-bold uppercase flex flex-col items-center gap-1.5 transition-all ${
                       timeOfDay === t
-                        ? 'border-orange-500 bg-slate-800 text-white'
-                        : 'border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-750'
+                        ? 'border-orange-500 bg-dark-800 text-white'
+                        : 'border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-700'
                     }`}
                   >
-                    <Clock className="w-4 h-4 text-orange-500" />
+                    <Clock className="w-4 h-4 text-primary" />
                     {t === 'Morning' ? 'Mañana (7 - 12)' : 'Tarde (12 - 5)'}
                   </button>
                 ))}
@@ -148,7 +148,7 @@ export default function DailyLogTab({ logs, onAddLog, tasks, currentDay }: Daily
               required
               rows={4}
               placeholder="Ej: El Frente 2 de albañilería avanzó con la preparación de la pared exterior de la capilla. En la tarde hubo nubosidad pesada pero no llovió, por lo que pudimos continuar..."
-              className="w-full p-3.5 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none placeholder-slate-600"
+              className="w-full p-3.5 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none placeholder-slate-600"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
             />
@@ -169,13 +169,13 @@ export default function DailyLogTab({ logs, onAddLog, tasks, currentDay }: Daily
                     onClick={() => handleToggleTaskSelection(t.id)}
                     className={`p-2 px-3 rounded-none border text-left text-xs transition-all flex items-center justify-between ${
                       isSelected
-                        ? 'border-orange-500 bg-slate-800 text-white font-bold'
-                        : 'border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-700'
+                        ? 'border-orange-500 bg-dark-800 text-white font-bold'
+                        : 'border-slate-800 bg-slate-950 text-slate-400 hover:border-dark-800'
                     }`}
                   >
                     <span className="truncate">{t.name}</span>
                     <div className={`p-0.5 rounded-none border ${
-                      isSelected ? 'bg-orange-600 text-white border-orange-600' : 'bg-slate-900 border-slate-850'
+                      isSelected ? 'bg-primary text-white border-orange-600' : 'bg-dark-900 border-dark-850'
                     }`}>
                       {isSelected ? <Check className="w-3 h-3" /> : <div className="w-3 h-3" />}
                     </div>
@@ -189,13 +189,13 @@ export default function DailyLogTab({ logs, onAddLog, tasks, currentDay }: Daily
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="px-4 py-2 border border-slate-700 rounded-none text-xs font-mono uppercase font-bold text-slate-400 hover:bg-slate-800 transition-colors"
+              className="px-4 py-2 border border-dark-800 rounded-none text-xs font-mono uppercase font-bold text-slate-400 hover:bg-dark-800 transition-colors"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider transition-colors"
+              className="px-5 py-2.5 bg-primary hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider transition-colors"
             >
               Registrar en Bitácora
             </button>
@@ -206,19 +206,19 @@ export default function DailyLogTab({ logs, onAddLog, tasks, currentDay }: Daily
       {/* Listado Cronológico de Bitácoras Pasadas */}
       <div className="space-y-4">
         {logs.length === 0 ? (
-          <div className="bg-slate-900 border border-slate-800 rounded-none p-12 text-center text-slate-500">
+          <div className="bg-dark-900 border border-slate-800 rounded-none p-12 text-center text-slate-500">
             <BookOpen className="w-12 h-12 text-slate-700 mx-auto mb-3" />
             <p className="text-slate-400 text-sm font-mono">La bitácora de obra está vacía. Registra la primera novedad de campo.</p>
           </div>
         ) : (
           [...logs].reverse().map((log) => {
             return (
-              <div key={log.id} className="bg-slate-900 border border-slate-800 rounded-none p-5 hover:bg-slate-900/90 transition-all flex flex-col md:flex-row items-start gap-5">
+              <div key={log.id} className="bg-dark-900 border border-slate-800 rounded-none p-5 hover:bg-dark-900/90 transition-all flex flex-col md:flex-row items-start gap-5">
                 {/* Badge de fecha y día */}
                 <div className="md:w-32 shrink-0 bg-slate-950 border border-slate-800 p-3 rounded-none text-center space-y-1">
-                  <span className="block font-mono font-black text-orange-500 text-sm">DÍA {log.dayNumber}</span>
+                  <span className="block font-mono font-black text-primary text-sm">DÍA {log.dayNumber}</span>
                   <span className="block text-[10px] font-mono text-slate-500">{log.date}</span>
-                  <div className="pt-2 border-t border-slate-850 flex items-center justify-center gap-1.5 text-[10px] font-mono font-semibold text-slate-300">
+                  <div className="pt-2 border-t border-dark-850 flex items-center justify-center gap-1.5 text-[10px] font-mono font-semibold text-slate-300">
                     {getWeatherIcon(log.weather)}
                     <span>{getWeatherName(log.weather).toUpperCase()}</span>
                   </div>
@@ -230,12 +230,12 @@ export default function DailyLogTab({ logs, onAddLog, tasks, currentDay }: Daily
                 {/* Contenido */}
                 <div className="flex-1 space-y-3 w-full">
                   <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-orange-500" />
+                    <FileText className="w-4 h-4 text-primary" />
                     <h4 className="font-display font-black text-sm text-white uppercase tracking-tight">
                       Reporte Técnico de Obra
                     </h4>
                   </div>
-                  <p className="text-slate-300 text-xs leading-relaxed font-sans whitespace-pre-line bg-slate-950 p-3 rounded-none border border-slate-850/60">
+                  <p className="text-slate-300 text-xs leading-relaxed font-sans whitespace-pre-line bg-slate-950 p-3 rounded-none border border-dark-850/60">
                     {log.notes}
                   </p>
 
@@ -249,8 +249,8 @@ export default function DailyLogTab({ logs, onAddLog, tasks, currentDay }: Daily
                         {log.completedTasks.map((tId) => {
                           const matchingTask = tasks.find((t) => t.id === tId);
                           return (
-                            <span key={tId} className="bg-slate-950 text-orange-400 text-[10px] font-mono font-bold px-2 py-0.5 rounded-none border border-slate-850 flex items-center gap-1">
-                              <Check className="w-3 h-3 text-orange-500" />
+                            <span key={tId} className="bg-slate-950 text-orange-400 text-[10px] font-mono font-bold px-2 py-0.5 rounded-none border border-dark-850 flex items-center gap-1">
+                              <Check className="w-3 h-3 text-primary" />
                               {matchingTask ? matchingTask.name : 'Actividad General'}
                             </span>
                           );

@@ -185,16 +185,16 @@ export default function ExportFichaModal({
 
   return (
     <div
-      className="fixed inset-0 bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in print:bg-white print:p-0 print:absolute print:inset-0"
+      className="fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in print:bg-white print:p-0 print:absolute print:inset-0"
       id="export-ficha-modal"
     >
       {/* Contenedor del Modal */}
-      <div className="bg-slate-900 border border-slate-800 rounded-none max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-scale-up print:border-none print:shadow-none print:max-h-none print:w-full print:bg-white">
+      <div className="bg-dark-900 border border-slate-800 rounded-none max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-scale-up print:border-none print:shadow-none print:max-h-none print:w-full print:bg-white">
         
         {/* Header - Oculto al imprimir */}
-        <div className="bg-slate-850 p-5 flex items-center justify-between border-b border-slate-800 print:hidden shrink-0">
+        <div className="bg-dark-850 p-5 flex items-center justify-between border-b border-slate-800 print:hidden shrink-0">
           <div className="flex items-center gap-2.5">
-            <FileSpreadsheet className="w-5 h-5 text-orange-500" />
+            <FileSpreadsheet className="w-5 h-5 text-primary" />
             <div>
               <h3 className="font-display font-black text-white text-base uppercase tracking-tight">
                 Generador de Ficha Técnica Profesional
@@ -206,7 +206,7 @@ export default function ExportFichaModal({
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white p-1 hover:bg-slate-800 transition-colors text-xl font-bold font-mono focus:outline-none"
+            className="text-slate-400 hover:text-white p-1 hover:bg-dark-800 transition-colors text-xl font-bold font-mono focus:outline-none"
           >
             &times;
           </button>
@@ -215,12 +215,12 @@ export default function ExportFichaModal({
         {/* Botones de Control Superiores - Oculto al imprimir */}
         <div className="bg-slate-950/80 p-3.5 px-6 border-b border-slate-800 flex flex-wrap gap-3 items-center justify-between print:hidden shrink-0">
           <div className="text-xs text-slate-400 font-mono">
-            Estatus actual: <strong className="text-orange-500">Listo para exportar</strong> (Día {currentDay})
+            Estatus actual: <strong className="text-primary">Listo para exportar</strong> (Día {currentDay})
           </div>
           <div className="flex items-center gap-2.5">
             <button
               onClick={handleCopy}
-              className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono font-bold uppercase flex items-center gap-1.5 transition-colors focus:outline-none"
+              className="px-3.5 py-1.5 bg-dark-800 hover:bg-slate-700 border border-dark-800 text-slate-200 text-xs font-mono font-bold uppercase flex items-center gap-1.5 transition-colors focus:outline-none"
             >
               {copied ? (
                 <>
@@ -229,21 +229,21 @@ export default function ExportFichaModal({
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5 text-orange-500" />
+                  <Copy className="w-3.5 h-3.5 text-primary" />
                   Copiar Ficha
                 </>
               )}
             </button>
             <button
               onClick={handleDownload}
-              className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-mono font-bold uppercase flex items-center gap-1.5 transition-colors focus:outline-none"
+              className="px-3.5 py-1.5 bg-dark-800 hover:bg-slate-700 border border-dark-800 text-slate-200 text-xs font-mono font-bold uppercase flex items-center gap-1.5 transition-colors focus:outline-none"
             >
-              <Download className="w-3.5 h-3.5 text-orange-500" />
+              <Download className="w-3.5 h-3.5 text-primary" />
               Descargar TXT
             </button>
             <button
               onClick={handlePrint}
-              className="px-4 py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-mono font-black uppercase tracking-wider flex items-center gap-1.5 transition-colors focus:outline-none"
+              className="px-4 py-1.5 bg-primary hover:bg-orange-700 text-white text-xs font-mono font-black uppercase tracking-wider flex items-center gap-1.5 transition-colors focus:outline-none"
             >
               <Printer className="w-3.5 h-3.5" />
               Imprimir / PDF
@@ -260,7 +260,7 @@ export default function ExportFichaModal({
             {/* Cabecera Membrete */}
             <div className="border-b-2 border-orange-500 pb-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 print:border-black">
               <div>
-                <span className="text-[10px] font-mono font-bold text-orange-500 uppercase tracking-widest block print:text-black">
+                <span className="text-[10px] font-mono font-bold text-primary uppercase tracking-widest block print:text-black">
                   OyM DOCUMENTO TÉCNICO DE CAMPO
                 </span>
                 <h1 className="text-xl font-display font-black text-white uppercase tracking-tight mt-0.5 print:text-black">
@@ -270,15 +270,15 @@ export default function ExportFichaModal({
                   Proyecto: Rehabilitación Capilla de Villa de Cura (Plazo Crítico de 45 Días)
                 </p>
               </div>
-              <div className="bg-slate-900 border border-slate-800 p-3 rounded-none text-right font-mono text-xs space-y-1 shrink-0 print:border-black print:bg-white">
-                <div><span className="text-slate-500 print:text-slate-700 font-bold">DÍA DE REPORTE:</span> <strong className="text-orange-500 print:text-black font-extrabold">DÍA {currentDay}</strong></div>
+              <div className="bg-dark-900 border border-slate-800 p-3 rounded-none text-right font-mono text-xs space-y-1 shrink-0 print:border-black print:bg-white">
+                <div><span className="text-slate-500 print:text-slate-700 font-bold">DÍA DE REPORTE:</span> <strong className="text-primary print:text-black font-extrabold">DÍA {currentDay}</strong></div>
                 <div><span className="text-slate-500 print:text-slate-700">PLAZO TOTAL:</span> <strong className="text-white print:text-black">45 DÍAS INAMOVIBLES</strong></div>
                 <div><span className="text-slate-500 print:text-slate-700">FECHA EMISIÓN:</span> <strong className="text-slate-300 print:text-black">{new Date().toLocaleDateString('es-VE')}</strong></div>
               </div>
             </div>
 
             {/* Fila Metadatos */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-900/60 p-4 border border-slate-850 font-mono text-xs print:border-black print:bg-white print:text-black">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-dark-900/60 p-4 border border-dark-850 font-mono text-xs print:border-black print:bg-white print:text-black">
               <div>
                 <span className="text-slate-500 block uppercase font-bold text-[10px]">Supervisor Autorizado</span>
                 <strong className="text-orange-400 print:text-black block mt-0.5">{engineerName}</strong>
@@ -306,7 +306,7 @@ export default function ExportFichaModal({
                     ⚠️ ALERTA DE RUTA CRÍTICA — SUMINISTROS PENDIENTES DE OYM:
                   </h4>
                   <p className="text-slate-300 print:text-black leading-relaxed">
-                    Existen <strong className="text-orange-500 print:text-black font-extrabold">{pendingOyMMaterials.length} materiales/equipos exclusivos</strong> que OyM debe proveer en obra para evitar paralizaciones. El plazo de 45 días es estricto y depende de la entrega inmediata de: 
+                    Existen <strong className="text-primary print:text-black font-extrabold">{pendingOyMMaterials.length} materiales/equipos exclusivos</strong> que OyM debe proveer en obra para evitar paralizaciones. El plazo de 45 días es estricto y depende de la entrega inmediata de: 
                   </p>
                   <ul className="list-disc pl-5 mt-1.5 space-y-1 font-mono text-slate-400 print:text-black">
                     {pendingOyMMaterials.map((m) => (
@@ -329,7 +329,7 @@ export default function ExportFichaModal({
             {/* SECCIÓN 1: BITÁCORA DIARIA AVANCES */}
             <div className="space-y-3">
               <h3 className="font-display font-bold text-xs text-slate-400 uppercase tracking-widest border-b border-slate-800 pb-1.5 flex items-center gap-1.5 print:text-black print:border-black">
-                <FileText className="w-4 h-4 text-orange-500 print:text-black" />
+                <FileText className="w-4 h-4 text-primary print:text-black" />
                 I. Resumen de Campo y Bitácoras Diarias Registradas
               </h3>
               
@@ -338,10 +338,10 @@ export default function ExportFichaModal({
               ) : (
                 <div className="space-y-3 print:space-y-4">
                   {logs.map((log) => (
-                    <div key={log.id} className="bg-slate-900/40 p-4 border border-slate-850 space-y-2.5 print:border-black print:p-3 print:bg-white">
+                    <div key={log.id} className="bg-dark-900/40 p-4 border border-dark-850 space-y-2.5 print:border-black print:p-3 print:bg-white">
                       <div className="flex flex-wrap justify-between items-center text-xs font-mono border-b border-slate-800/80 pb-1.5 print:border-black">
                         <div>
-                          <strong className="text-orange-500 print:text-black uppercase">DÍA DE OBRA {log.dayNumber}</strong>
+                          <strong className="text-primary print:text-black uppercase">DÍA DE OBRA {log.dayNumber}</strong>
                           <span className="text-slate-500 print:text-slate-700 ml-2">({log.date})</span>
                         </div>
                         <div className="text-slate-400 print:text-black">
@@ -360,7 +360,7 @@ export default function ExportFichaModal({
                             {log.completedTasks.map((tId) => {
                               const matchingTask = tasks.find((t) => t.id === tId);
                               return (
-                                <span key={tId} className="bg-slate-950 text-orange-400 font-mono text-[9px] font-bold px-2 py-0.5 border border-slate-850 print:border-black print:text-black print:bg-white">
+                                <span key={tId} className="bg-slate-950 text-orange-400 font-mono text-[9px] font-bold px-2 py-0.5 border border-dark-850 print:border-black print:text-black print:bg-white">
                                   ✓ {matchingTask ? matchingTask.name : 'Actividad técnica general'}
                                 </span>
                               );
@@ -377,25 +377,25 @@ export default function ExportFichaModal({
             {/* SECCIÓN 2: CONTROL DE RIESGOS */}
             <div className="space-y-3">
               <h3 className="font-display font-bold text-xs text-slate-400 uppercase tracking-widest border-b border-slate-800 pb-1.5 flex items-center gap-1.5 print:text-black print:border-black">
-                <AlertTriangle className="w-4 h-4 text-orange-500 print:text-black" />
+                <AlertTriangle className="w-4 h-4 text-primary print:text-black" />
                 II. Matriz de Riesgos de Campo y Mitigación Activa
               </h3>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left font-mono text-xs border-collapse print:text-black">
                   <thead>
-                    <tr className="border-b border-slate-850 bg-slate-900/50 print:bg-white print:border-black">
+                    <tr className="border-b border-dark-850 bg-dark-900/50 print:bg-white print:border-black">
                       <th className="py-2.5 px-3 font-semibold text-slate-400 print:text-black">Riesgo Declarado</th>
                       <th className="py-2.5 px-2 font-semibold text-slate-400 print:text-black text-center">Prob. / Imp.</th>
                       <th className="py-2.5 px-3 font-semibold text-slate-400 print:text-black">Estrategia de Control / Mitigación</th>
                       <th className="py-2.5 px-3 font-semibold text-slate-400 print:text-black text-right">Estatus</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-850/60 print:divide-black">
+                  <tbody className="divide-y divide-dark-850/60 print:divide-black">
                     {risks.map((risk) => {
                       const isMitigated = risk.status === 'mitigated';
                       return (
-                        <tr key={risk.id} className="hover:bg-slate-900/20 print:hover:bg-transparent">
+                        <tr key={risk.id} className="hover:bg-dark-900/20 print:hover:bg-transparent">
                           <td className="py-3 px-3 font-semibold text-white print:text-black max-w-[200px]">
                             {risk.title}
                           </td>
@@ -427,14 +427,14 @@ export default function ExportFichaModal({
             {/* Firmas Impresión */}
             <div className="pt-12 grid grid-cols-2 gap-12 font-mono text-xs text-center border-t border-slate-800 print:border-black mt-12 print:text-black">
               <div className="space-y-1">
-                <div className="w-56 mx-auto border-b border-slate-700/80 pb-1 print:border-black">
+                <div className="w-56 mx-auto border-b border-dark-800/80 pb-1 print:border-black">
                   <span className="text-orange-400 print:text-black font-bold font-display italic text-sm">{engineerName}</span>
                 </div>
                 <span className="text-slate-500 block text-[10px] uppercase">Ing. Residente Capilla Villa de Cura</span>
                 <span className="text-slate-600 block text-[9px]">CIV N°: REGISTRO LOCAL</span>
               </div>
               <div className="space-y-1">
-                <div className="w-56 mx-auto border-b border-slate-700/80 pb-1 print:border-black">
+                <div className="w-56 mx-auto border-b border-dark-800/80 pb-1 print:border-black">
                   <span className="text-slate-500 print:text-black italic font-display text-sm">Inspección de OyM</span>
                 </div>
                 <span className="text-slate-500 block text-[10px] uppercase">Ing. Andrid Martínez / Supervisor</span>
@@ -449,7 +449,7 @@ export default function ExportFichaModal({
         <div className="bg-slate-950 p-4 border-t border-slate-800 flex justify-end gap-3 print:hidden shrink-0">
           <button
             onClick={onClose}
-            className="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono font-bold uppercase transition-all focus:outline-none"
+            className="px-5 py-2.5 bg-dark-800 hover:bg-slate-700 text-slate-300 text-xs font-mono font-bold uppercase transition-all focus:outline-none"
           >
             Cerrar Ficha
           </button>

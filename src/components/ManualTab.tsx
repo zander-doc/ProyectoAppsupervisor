@@ -28,7 +28,7 @@ export default function ManualTab() {
     {
       id: 'canvas',
       title: '[01] Módulo Canvas (Lienzo del Proyecto)',
-      icon: <Target className="w-5 h-5 text-orange-500" />,
+      icon: <Target className="w-5 h-5 text-primary" />,
       desc: 'El núcleo de planificación geométrica de la obra.',
       details: [
         'Presenta los 9 bloques estratégicos definidos para la rehabilitación de la Capilla de Villa de Cura.',
@@ -39,7 +39,7 @@ export default function ManualTab() {
     {
       id: 'cronograma',
       title: '[02] Cronograma de Partidas e Hitos',
-      icon: <Calendar className="w-5 h-5 text-orange-500" />,
+      icon: <Calendar className="w-5 h-5 text-primary" />,
       desc: 'Seguimiento riguroso de la curva de avance físico.',
       details: [
         'Muestra las partidas clave del proyecto (Muros, Electricidad, Madera, Techado, Pintura, etc.) con sus fechas planificadas.',
@@ -50,7 +50,7 @@ export default function ManualTab() {
     {
       id: 'clima',
       title: '[03] Clima y Frentes de Trabajo',
-      icon: <CloudRain className="w-5 h-5 text-orange-500" />,
+      icon: <CloudRain className="w-5 h-5 text-primary" />,
       desc: 'Simulación ambiental de afectación de rendimientos.',
       details: [
         'Define el estado del tiempo ("Soleado", "Nublado", "Lluvia") y el turno ("Mañana" o "Tarde").',
@@ -61,7 +61,7 @@ export default function ManualTab() {
     {
       id: 'riesgos',
       title: '[04] Gestión de Riesgos y Calidad OyM',
-      icon: <AlertTriangle className="w-5 h-5 text-orange-500" />,
+      icon: <AlertTriangle className="w-5 h-5 text-primary" />,
       desc: 'Control de contingencias y cumplimiento de normas patrimoniales.',
       details: [
         'Matriz de Riesgos: Registro dinámico de amenazas (lluvias atípicas, retraso de procura, colapso de andamios) con asignación de severidad y estrategias técnicas de control/mitigación.',
@@ -72,7 +72,7 @@ export default function ManualTab() {
     {
       id: 'materiales',
       title: '[05] Control de Procura e Inventario',
-      icon: <Package className="w-5 h-5 text-orange-500" />,
+      icon: <Package className="w-5 h-5 text-primary" />,
       desc: 'Seguimiento de insumos y ruta crítica de suministros.',
       details: [
         'Divide la procura en dos responsables: "Contratista" y "Procura Exclusiva de OyM".',
@@ -83,7 +83,7 @@ export default function ManualTab() {
     {
       id: 'bitacora',
       title: '[06] Bitácora Diaria (Resident Diary)',
-      icon: <BookOpen className="w-5 h-5 text-orange-500" />,
+      icon: <BookOpen className="w-5 h-5 text-primary" />,
       desc: 'Registro legal cronológico de sucesos técnicos.',
       details: [
         'Herramienta del Ingeniero Residente para asentar el reporte técnico diario.',
@@ -94,7 +94,7 @@ export default function ManualTab() {
     {
       id: 'ficha',
       title: '[07] Ficha Técnica Profesional OyM',
-      icon: <FileSpreadsheet className="w-5 h-5 text-orange-500" />,
+      icon: <FileSpreadsheet className="w-5 h-5 text-primary" />,
       desc: 'Exportación de informes ejecutivos en tiempo de inspección.',
       details: [
         'Genera un reporte técnico de alta densidad, formateado como ficha oficial de inspección de ingeniería civil.',
@@ -129,7 +129,7 @@ export default function ManualTab() {
       {/* Encabezado */}
       <div className="border-b border-slate-800 pb-5">
         <div className="flex items-center gap-3">
-          <HelpCircle className="w-6 h-6 text-orange-500" />
+          <HelpCircle className="w-6 h-6 text-primary" />
           <div>
             <h3 className="font-display font-black text-xl text-white uppercase tracking-tight">
               Manual de Instrucciones y Guía de Operaciones de Campo
@@ -143,7 +143,7 @@ export default function ManualTab() {
 
       {/* Sección 1: Tarjetas de Módulos (Bento Grid) */}
       <div className="space-y-4">
-        <h4 className="text-xs font-mono font-black uppercase text-orange-500 tracking-widest flex items-center gap-2">
+        <h4 className="text-xs font-mono font-black uppercase text-primary tracking-widest flex items-center gap-2">
           <ShieldCheck className="w-4 h-4" /> Desglose de Funciones y Módulos de la Aplicación
         </h4>
         
@@ -151,7 +151,7 @@ export default function ManualTab() {
           {sections.map((section) => (
             <div
               key={section.id}
-              className="bg-slate-900 border border-slate-800 p-5 hover:border-orange-500/50 hover:bg-slate-900/80 transition-all flex flex-col justify-between"
+              className="bg-dark-900 border border-slate-800 p-5 hover:border-orange-500/50 hover:bg-dark-900/80 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-2.5 mb-2.5">
@@ -166,7 +166,7 @@ export default function ManualTab() {
                 <ul className="space-y-1.5">
                   {section.details.map((detail, idx) => (
                     <li key={idx} className="text-[11px] text-slate-300 flex items-start gap-1.5 leading-relaxed">
-                      <span className="text-orange-500 font-mono font-bold mt-0.5">·</span>
+                      <span className="text-primary font-mono font-bold mt-0.5">·</span>
                       <span>{detail}</span>
                     </li>
                   ))}
@@ -178,9 +178,9 @@ export default function ManualTab() {
       </div>
 
       {/* Sección 2: Protocolos Operativos Críticos */}
-      <div className="bg-slate-900 border-l-4 border-orange-500 p-6 space-y-4">
+      <div className="bg-dark-900 border-l-4 border-orange-500 p-6 space-y-4">
         <h4 className="font-display font-black text-sm text-white uppercase tracking-wider flex items-center gap-2">
-          <Award className="w-5 h-5 text-orange-500" />
+          <Award className="w-5 h-5 text-primary" />
           Protocolos Críticos para Aprobación de la Inspección OyM
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
@@ -208,7 +208,7 @@ export default function ManualTab() {
 
       {/* Sección 3: Preguntas Frecuentes / FAQs */}
       <div className="space-y-4">
-        <h4 className="text-xs font-mono font-black uppercase text-orange-500 tracking-widest flex items-center gap-2">
+        <h4 className="text-xs font-mono font-black uppercase text-primary tracking-widest flex items-center gap-2">
           <HelpCircle className="w-4 h-4" /> Preguntas Frecuentes y Soporte Operativo
         </h4>
 
@@ -218,7 +218,7 @@ export default function ManualTab() {
             return (
               <div
                 key={index}
-                className="bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors"
+                className="bg-dark-900 border border-slate-800 hover:border-dark-800 transition-colors"
               >
                 <button
                   onClick={() => toggleFaq(index)}
@@ -226,7 +226,7 @@ export default function ManualTab() {
                 >
                   <span>{faq.q}</span>
                   {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-orange-500" />
+                    <ChevronUp className="w-4 h-4 text-primary" />
                   ) : (
                     <ChevronDown className="w-4 h-4 text-slate-500" />
                   )}

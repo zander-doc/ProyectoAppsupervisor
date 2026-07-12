@@ -68,7 +68,7 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
       {/* Alerta de Procura Exclusiva de Cliente */}
       {pendingOyMMaterials.length > 0 && (
         <div className="bg-red-950/40 border border-red-900 rounded-none p-5 flex items-start gap-4">
-          <div className="p-2 bg-slate-950 border border-slate-850 text-red-400 rounded-none shrink-0">
+          <div className="p-2 bg-slate-950 border border-dark-850 text-red-400 rounded-none shrink-0">
             <ShieldAlert className="w-6 h-6" />
           </div>
           <div className="space-y-1">
@@ -76,7 +76,7 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
               ⚠️ Control de Suministro Crítico: Procura Pendiente de OyM
             </h4>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Existen <strong className="font-black text-orange-500">{pendingOyMMaterials.length} suministros exclusivos</strong> a cargo de Dpto. de Operaciones y Mantenimiento (OyM - Ing. Andrid Martínez) que aún no están en obra. 
+              Existen <strong className="font-black text-primary">{pendingOyMMaterials.length} suministros exclusivos</strong> a cargo de Dpto. de Operaciones y Mantenimiento (OyM - Ing. Andrid Martínez) que aún no están en obra. 
               Dado el <strong className="text-white">plazo inamovible de 45 días</strong>, cualquier retraso en estos equipos detendrá la ruta crítica. Se recomienda formalizar minuta de reclamo semanal.
             </p>
           </div>
@@ -95,7 +95,7 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
         </div>
         <button
           onClick={() => setShowAddMaterial(true)}
-          className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider flex items-center gap-2 transition-colors self-start"
+          className="px-4 py-2 bg-primary hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider flex items-center gap-2 transition-colors self-start"
         >
           <Plus className="w-4 h-4" />
           Registrar Insumo / Equipo
@@ -103,11 +103,11 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
       </div>
 
       {/* Lista de Suministros */}
-      <div className="bg-slate-900 border border-slate-800 rounded-none overflow-hidden shadow-xs">
+      <div className="bg-dark-900 border border-slate-800 rounded-none overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-950 border-b border-slate-850 text-[10px] font-mono text-slate-500 uppercase tracking-wider">
+              <tr className="bg-slate-950 border-b border-dark-850 text-[10px] font-mono text-slate-500 uppercase tracking-wider">
                 <th className="py-4 px-6 font-semibold">Material / Equipo</th>
                 <th className="py-4 px-4 font-semibold">Cantidad</th>
                 <th className="py-4 px-4 font-semibold">Proveedor Responsable</th>
@@ -116,14 +116,14 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
                 <th className="py-4 px-6 font-semibold text-right">Acción</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-850 text-xs">
+            <tbody className="divide-y divide-dark-850 text-xs">
               {(materials || []).map((mat) => {
                 if (!mat) return null;
                 return (
-                  <tr key={mat.id} className="hover:bg-slate-850/40 transition-colors">
+                  <tr key={mat.id} className="hover:bg-dark-850/40 transition-colors">
                     <td className="py-4 px-6 font-semibold text-white">
                       <div className="flex items-center gap-2.5">
-                        <div className="p-1.5 bg-slate-950 border border-slate-850 text-slate-400 rounded-none">
+                        <div className="p-1.5 bg-slate-950 border border-dark-850 text-slate-400 rounded-none">
                           <Package className="w-4 h-4" />
                         </div>
                         <span>{mat.name}</span>
@@ -145,7 +145,7 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
                           ? 'bg-red-950 text-red-400 border-red-900'
                           : mat.criticality === 'Media'
                           ? 'bg-amber-950 text-amber-400 border-amber-900'
-                          : 'bg-slate-950 text-slate-450 border-slate-800'
+                          : 'bg-slate-950 text-slate-400 border-slate-800'
                       }`}>
                         {mat.criticality}
                       </span>
@@ -155,7 +155,7 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
                         mat.status === 'entregado'
                           ? 'bg-emerald-950 text-emerald-400 border-emerald-900'
                           : mat.status === 'retrasado'
-                          ? 'bg-red-950 text-red-450 border border-red-900 animate-pulse'
+                          ? 'bg-red-950 text-red-400 border border-red-900 animate-pulse'
                           : 'bg-amber-950 text-amber-400 border border-amber-900'
                       }`}>
                         {mat.status === 'entregado' ? (
@@ -177,7 +177,7 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
                       <button
                         type="button"
                         onClick={(e) => handleToggleStatus(e, mat.id, mat.status)}
-                        className="p-1 px-2.5 bg-slate-950 text-slate-400 border border-slate-850 hover:bg-slate-800 hover:text-white font-mono font-bold rounded-none text-[10px] transition-colors"
+                        className="p-1 px-2.5 bg-slate-950 text-slate-400 border border-dark-850 hover:bg-dark-800 hover:text-white font-mono font-bold rounded-none text-[10px] transition-colors"
                       >
                         Cambiar Estado
                       </button>
@@ -192,13 +192,13 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
 
       {/* Modal Añadir Insumo */}
       {showAddMaterial && (
-        <div className="fixed inset-0 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in">
-          <div className="bg-slate-900 rounded-none max-w-lg w-full shadow-2xl overflow-hidden border border-slate-800 animate-scale-up">
-            <div className="bg-slate-850 text-white p-5 flex items-center justify-between border-b border-slate-800">
+        <div className="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+          <div className="bg-dark-900 rounded-none max-w-lg w-full shadow-2xl overflow-hidden border border-slate-800 animate-scale-up">
+            <div className="bg-dark-850 text-white p-5 flex items-center justify-between border-b border-slate-800">
               <h3 className="font-display font-black text-lg uppercase tracking-tight">Registrar Nuevo Insumo / Equipo</h3>
               <button
                 onClick={() => setShowAddMaterial(false)}
-                className="text-slate-400 hover:text-white p-1 hover:bg-slate-800 transition-colors text-xl font-bold"
+                className="text-slate-400 hover:text-white p-1 hover:bg-dark-800 transition-colors text-xl font-bold"
               >
                 &times;
               </button>
@@ -215,7 +215,7 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
                   type="text"
                   required
                   placeholder="Ej: Sofito de PVC color blanco"
-                  className="w-full p-3 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                  className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
@@ -231,7 +231,7 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
                   type="text"
                   required
                   placeholder="Ej: 45 láminas"
-                  className="w-full p-3 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                  className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
                   value={quantity}
                   onChange={(e) => setQuantity(e.target.value)}
                 />
@@ -245,7 +245,7 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
                   <select
                     id="material-provider-select"
                     name="materialProvider"
-                    className="w-full p-3 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                    className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
                     value={provider}
                     onChange={(e) => setProvider(e.target.value as 'OyM' | 'Procesos Propios')}
                   >
@@ -261,7 +261,7 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
                   <select
                     id="material-criticality-select"
                     name="materialCriticality"
-                    className="w-full p-3 bg-slate-950 border border-slate-700 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                    className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
                     value={criticality}
                     onChange={(e) => setCriticality(e.target.value as 'Alta' | 'Media' | 'Baja')}
                   >
@@ -276,13 +276,13 @@ export default function MaterialsTab({ materials, onUpdateMaterials }: Materials
                 <button
                   type="button"
                   onClick={() => setShowAddMaterial(false)}
-                  className="px-4 py-2 border border-slate-700 rounded-none text-xs font-mono uppercase font-bold text-slate-400 hover:bg-slate-800 transition-colors"
+                  className="px-4 py-2 border border-dark-800 rounded-none text-xs font-mono uppercase font-bold text-slate-400 hover:bg-dark-800 transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider transition-colors"
+                  className="px-5 py-2.5 bg-primary hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider transition-colors"
                 >
                   Guardar Insumo
                 </button>
