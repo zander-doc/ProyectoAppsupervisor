@@ -110,19 +110,19 @@ export default function TimelineTab({
   return (
     <div className="space-y-6" id="timeline-tab">
       {/* Selector de Día del Proyecto */}
-      <div className="bg-dark-900 text-white rounded-none p-6 shadow-xl border border-slate-800">
+      <div className="relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl rounded-2xl p-6 shadow-xl border border-white/10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
           <div>
-            <span className="bg-orange-500/10 text-orange-400 font-mono text-xs px-3 py-1 rounded-none border border-orange-500/20 uppercase tracking-widest font-black">
+            <span className="bg-orange-500/10 text-orange-400 font-mono text-xs px-3 py-1 rounded-xl border border-orange-500/20 uppercase tracking-widest font-black">
               Plazo de Obra Inamovible
             </span>
             <h3 className="font-display font-black text-2xl mt-1.5 uppercase tracking-tight">
-              Día Actual del Proyecto: <span className="text-primary">Día {currentDay}</span> de 45
+              Día Actual del Proyecto: <span className="text-orange-500">Día {currentDay}</span> de 45
             </h3>
           </div>
           <div className="text-right">
-            <p className="text-xs text-slate-500 uppercase font-mono font-bold tracking-wider">Días Restantes</p>
-            <p className="font-display font-black text-3xl text-primary">
+            <p className="text-xs text-white/60 uppercase font-mono font-bold tracking-wider">Días Restantes</p>
+            <p className="font-display font-black text-3xl text-orange-500">
               {Math.max(0, 45 - currentDay)} Días
             </p>
           </div>
@@ -136,9 +136,9 @@ export default function TimelineTab({
             max="45"
             value={currentDay}
             onChange={(e) => onSetCurrentDay(parseInt(e.target.value))}
-            className="w-full h-2 bg-dark-850 rounded-none appearance-none cursor-pointer accent-orange-500"
+            className="w-full h-2 bg-black/30 rounded-xl appearance-none cursor-pointer accent-orange-500"
           />
-          <div className="flex justify-between text-[11px] font-mono text-slate-500 uppercase font-bold tracking-wider">
+          <div className="flex justify-between text-[11px] font-mono text-white/40 uppercase font-bold tracking-wider">
             <span>Día 1: Inicio</span>
             <span>Día 15: Pozo / Drywall</span>
             <span>Día 30: A/C / Plafón</span>
@@ -147,9 +147,9 @@ export default function TimelineTab({
         </div>
 
         {/* Resumen dinámico según el día */}
-        <div className="mt-4 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+        <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-white/80">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-primary" />
+            <Clock className="w-4 h-4 text-orange-500" />
             <span className="font-mono text-xs uppercase tracking-tight">
               Fase actual:{' '}
               <strong className="text-white">
@@ -171,7 +171,7 @@ export default function TimelineTab({
               else if (currentDay <= 35) onSetCurrentDay(36);
               else onSetCurrentDay(1);
             }}
-            className="text-primary hover:text-orange-400 font-mono font-black uppercase tracking-wider flex items-center gap-1 transition-colors"
+            className="text-orange-500 hover:text-orange-400 font-mono font-black uppercase tracking-wider flex items-center gap-1 transition-colors"
           >
             Siguiente Hito de Obra <ChevronRight className="w-3.5 h-3.5" />
           </button>
@@ -183,50 +183,50 @@ export default function TimelineTab({
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setSelectedWeek('all')}
-            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-none border transition-all ${
+            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-xl border transition-all ${
               selectedWeek === 'all'
-                ? 'bg-primary border-orange-600 text-white shadow-sm'
-                : 'bg-dark-900 border-slate-800 text-slate-400 hover:text-white hover:bg-dark-800'
+                ? 'bg-gradient-to-r from-orange-500 to-orange-600 border-orange-500 text-white shadow-lg shadow-orange-500/30'
+                : 'bg-black/30 border border-white/10 text-white/60 hover:text-white hover:bg-white/5'
             }`}
           >
             Todas las Fases
           </button>
           <button
             onClick={() => setSelectedWeek(1)}
-            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-none border transition-all ${
+            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-xl border transition-all ${
               selectedWeek === 1
-                ? 'bg-primary border-orange-600 text-white shadow-sm'
-                : 'bg-dark-900 border-slate-800 text-slate-400 hover:text-white hover:bg-dark-800'
+                ? 'bg-gradient-to-r from-orange-500 to-orange-600 border-orange-500 text-white shadow-lg shadow-orange-500/30'
+                : 'bg-black/30 border border-white/10 text-white/60 hover:text-white hover:bg-white/5'
             }`}
           >
             Fase I: Semana 1
           </button>
           <button
             onClick={() => setSelectedWeek(2)}
-            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-none border transition-all ${
+            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-xl border transition-all ${
               selectedWeek === 2
-                ? 'bg-primary border-orange-600 text-white shadow-sm'
-                : 'bg-dark-900 border-slate-800 text-slate-400 hover:text-white hover:bg-dark-800'
+                ? 'bg-gradient-to-r from-orange-500 to-orange-600 border-orange-500 text-white shadow-lg shadow-orange-500/30'
+                : 'bg-black/30 border border-white/10 text-white/60 hover:text-white hover:bg-white/5'
             }`}
           >
             Fase II: Semanas 2-3
           </button>
           <button
             onClick={() => setSelectedWeek(4)}
-            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-none border transition-all ${
+            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-xl border transition-all ${
               selectedWeek === 4
-                ? 'bg-primary border-orange-600 text-white shadow-sm'
-                : 'bg-dark-900 border-slate-800 text-slate-400 hover:text-white hover:bg-dark-800'
+                ? 'bg-gradient-to-r from-orange-500 to-orange-600 border-orange-500 text-white shadow-lg shadow-orange-500/30'
+                : 'bg-black/30 border border-white/10 text-white/60 hover:text-white hover:bg-white/5'
             }`}
           >
             Fase III: Semanas 4-5
           </button>
           <button
             onClick={() => setSelectedWeek(6)}
-            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-none border transition-all ${
+            className={`px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-xl border transition-all ${
               selectedWeek === 6
-                ? 'bg-primary border-orange-600 text-white shadow-sm'
-                : 'bg-dark-900 border-slate-800 text-slate-400 hover:text-white hover:bg-dark-800'
+                ? 'bg-gradient-to-r from-orange-500 to-orange-600 border-orange-500 text-white shadow-lg shadow-orange-500/30'
+                : 'bg-black/30 border border-white/10 text-white/60 hover:text-white hover:bg-white/5'
             }`}
           >
             Fase IV: Semana 6
@@ -235,7 +235,7 @@ export default function TimelineTab({
 
         <button
           onClick={() => setShowAddTask(true)}
-          className="px-4 py-2 bg-primary hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider flex items-center gap-2 transition-colors"
+          className="px-4 py-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-white rounded-xl text-xs font-mono font-black uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg shadow-orange-500/30"
         >
           <Plus className="w-4 h-4" />
           Registrar Partida de Obra
@@ -245,8 +245,8 @@ export default function TimelineTab({
       {/* Lista de Partidas Técnicas */}
       <div className="space-y-4">
         {filteredTasks.length === 0 ? (
-          <div className="bg-dark-900 border border-slate-800 rounded-none p-12 text-center">
-            <p className="text-slate-400 text-sm font-mono uppercase tracking-wider">No hay partidas técnicas registradas en este período.</p>
+          <div className="relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl rounded-2xl p-12 text-center border border-white/10">
+            <p className="text-white/60 text-sm font-mono uppercase tracking-wider">No hay partidas técnicas registradas en este período.</p>
           </div>
         ) : (
           filteredTasks.map((task) => {
@@ -257,7 +257,7 @@ export default function TimelineTab({
               ((task.week === 4 || task.week === 5) && currentDay > 21 && currentDay <= 35) ||
               (task.week === 6 && currentDay > 35);
 
-            let taskBorderClass = 'border-l-4 border-l-slate-600';
+            let taskBorderClass = 'border-l-4 border-l-white/20';
             if (task.isCritical) {
               taskBorderClass = 'border-l-4 border-l-red-500';
             } else if (isTaskActiveForCurrentDay) {
@@ -267,11 +267,11 @@ export default function TimelineTab({
             return (
               <div
                 key={task.id}
-                className={`bg-dark-900/60 border border-slate-800 rounded-none p-5 hover:bg-dark-900 transition-all duration-300 flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden ${taskBorderClass} ${isTaskActiveForCurrentDay ? 'ring-1 ring-orange-500/30' : ''}`}
+                className={`relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 flex flex-col lg:flex-row lg:items-center justify-between gap-6 ${taskBorderClass} ${isTaskActiveForCurrentDay ? 'ring-1 ring-orange-500/30' : ''}`}
               >
                 {/* Indicador de activo */}
                 {isTaskActiveForCurrentDay && (
-                  <div className="absolute top-0 right-0 bg-primary text-white font-mono text-[9px] font-bold px-2.5 py-1 rounded-bl-none uppercase tracking-widest flex items-center gap-1">
+                  <div className="absolute top-0 right-0 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-mono text-[9px] font-bold px-2.5 py-1 rounded-bl-xl uppercase tracking-widest flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
                     Ejecución Activa
                   </div>
@@ -280,15 +280,15 @@ export default function TimelineTab({
                 {/* Info de la tarea */}
                 <div className="space-y-2 max-w-xl">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="bg-slate-950 text-slate-300 font-mono text-[10px] px-2 py-0.5 rounded-none border border-slate-800 uppercase font-bold tracking-wider">
+                    <span className="bg-black/30 text-white/60 font-mono text-[10px] px-2 py-0.5 rounded-xl border border-white/10 uppercase font-bold tracking-wider">
                       {getWeekName(task.week)}
                     </span>
                     {task.isCritical && (
-                      <span className="bg-red-950/40 text-red-400 border border-red-900/60 font-mono text-[10px] px-2 py-0.5 rounded-none flex items-center gap-1 font-black uppercase tracking-wider">
+                      <span className="bg-red-500/20 text-red-400 border border-red-500/30 font-mono text-[10px] px-2 py-0.5 rounded-xl flex items-center gap-1 font-black uppercase tracking-wider">
                         <AlertTriangle className="w-3 h-3" /> Ruta Crítica
                       </span>
                     )}
-                    <span className="text-[10px] font-mono text-slate-400 bg-slate-950/40 border border-slate-800 px-2 py-0.5 rounded-none">
+                    <span className="text-[10px] font-mono text-white/40 bg-black/30 border border-white/10 px-2 py-0.5 rounded-xl">
                       Est. {task.durationDays} días
                     </span>
                   </div>
@@ -296,12 +296,12 @@ export default function TimelineTab({
                   <h4 className="font-display font-black text-white text-base flex items-center gap-2 uppercase tracking-tight">
                     {task.name}
                   </h4>
-                  <p className="text-slate-400 text-xs leading-relaxed">{task.description}</p>
+                  <p className="text-white/60 text-xs leading-relaxed">{task.description}</p>
 
                   {/* Responsable Frente */}
                   {wf && (
-                    <div className="flex items-center gap-1.5 text-[11px] text-slate-300 bg-slate-950/60 w-fit px-2.5 py-1 rounded-none border border-slate-800">
-                      <HardHat className="w-3.5 h-3.5 text-primary" />
+                    <div className="flex items-center gap-1.5 text-[11px] text-white/80 bg-black/30 w-fit px-2.5 py-1 rounded-xl border border-white/10">
+                      <HardHat className="w-3.5 h-3.5 text-orange-500" />
                       <span>Responsable: <strong className="text-orange-400 font-bold">{wf.name}</strong> ({wf.leader})</span>
                     </div>
                   )}
@@ -310,10 +310,10 @@ export default function TimelineTab({
                 {/* Controles de Progreso y Estado */}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 lg:w-80 shrink-0">
                   {/* Slider de Progreso */}
-                  <div className="flex-1 space-y-1 bg-slate-950 p-3 rounded-none border border-slate-800">
-                    <div className="flex justify-between text-[11px] font-mono text-slate-400 uppercase font-bold">
+                  <div className="flex-1 space-y-1 bg-black/30 p-3 rounded-xl border border-white/10">
+                    <div className="flex justify-between text-[11px] font-mono text-white/40 uppercase font-bold">
                       <span>Avance</span>
-                      <strong className="text-primary">{task.progress}%</strong>
+                      <strong className="text-orange-500">{task.progress}%</strong>
                     </div>
                     <input
                       type="range"
@@ -322,19 +322,19 @@ export default function TimelineTab({
                       step="5"
                       value={task.progress}
                       onChange={(e) => handleProgressChange(task.id, parseInt(e.target.value))}
-                      className="w-full h-1 bg-dark-800 rounded-none appearance-none cursor-pointer accent-orange-500"
+                      className="w-full h-1 bg-black/50 rounded-xl appearance-none cursor-pointer accent-orange-500"
                     />
                   </div>
 
                   {/* Estado de Botón */}
                   <button
                     onClick={() => handleToggleStatus(task.id)}
-                    className={`px-4 py-3 rounded-none text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all ${
+                    className={`px-4 py-3 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all ${
                       task.status === 'completed'
-                        ? 'bg-emerald-950/40 text-emerald-400 border border-emerald-800 hover:bg-emerald-900/20'
+                        ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/30'
                         : task.status === 'in_progress'
-                        ? 'bg-orange-950/40 text-orange-400 border border-orange-800 hover:bg-orange-900/20'
-                        : 'bg-dark-900 text-slate-400 border border-slate-800 hover:bg-dark-800'
+                        ? 'bg-orange-500/20 text-orange-400 border border-orange-500/30 hover:bg-orange-500/30'
+                        : 'bg-black/30 text-white/60 border border-white/10 hover:bg-white/5'
                     }`}
                   >
                     {task.status === 'completed' ? (
@@ -344,12 +344,12 @@ export default function TimelineTab({
                       </>
                     ) : task.status === 'in_progress' ? (
                       <>
-                        <Clock className="w-4 h-4 text-primary animate-pulse" />
+                        <Clock className="w-4 h-4 text-orange-500 animate-pulse" />
                         <span>En Curso</span>
                       </>
                     ) : (
                       <>
-                        <Clock className="w-4 h-4 text-slate-500" />
+                        <Clock className="w-4 h-4 text-white/40" />
                         <span>Pendiente</span>
                       </>
                     )}
@@ -363,16 +363,16 @@ export default function TimelineTab({
 
       {/* Modal para agregar partida */}
       {showAddTask && (
-        <div className="fixed inset-0 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-          <div className="bg-dark-900 rounded-none max-w-lg w-full shadow-2xl overflow-hidden border border-slate-800 animate-scale-up">
-            <div className="bg-dark-850 text-white p-5 flex items-center justify-between border-b border-slate-800">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+          <div className="relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl rounded-2xl max-w-lg w-full shadow-2xl border border-white/10 animate-scale-up">
+            <div className="bg-white/5 text-white p-5 flex items-center justify-between border-b border-white/10">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-primary" />
-                <h3 className="font-display font-black text-lg uppercase tracking-tight">Registrar Nueva Partida Técnica</h3>
+                <Sparkles className="w-5 h-5 text-orange-500" />
+                <h3 className="font-display font-black text-lg text-white uppercase tracking-tight">Registrar Nueva Partida Técnica</h3>
               </div>
               <button
                 onClick={() => setShowAddTask(false)}
-                className="text-slate-400 hover:text-white p-1 hover:bg-dark-800 transition-colors text-xl font-bold"
+                className="text-white/60 hover:text-white p-1 hover:bg-white/5 transition-colors text-xl font-bold"
               >
                 &times;
               </button>
@@ -380,27 +380,27 @@ export default function TimelineTab({
 
             <form onSubmit={handleAddTask} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
+                <label className="block text-xs font-mono font-semibold text-white/60 uppercase mb-1">
                   Nombre de la Partida / Actividad
                 </label>
                 <input
                   type="text"
                   required
                   placeholder="Ej: Colocación de pews en nave central"
-                  className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:border-orange-500 focus:outline-none"
+                  className="w-full p-3 bg-black/50 backdrop-blur-xl border border-white/10 text-white rounded-xl text-sm focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/50 focus:outline-none transition-all"
                   value={newTaskName}
                   onChange={(e) => setNewTaskName(e.target.value)}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
+                <label className="block text-xs font-mono font-semibold text-white/60 uppercase mb-1">
                   Descripción Técnica
                 </label>
                 <textarea
                   placeholder="Ej: Anclaje de madera de cedro curada a los pernos embebidos en el piso de concreto..."
                   rows={2}
-                  className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:border-orange-500 focus:outline-none"
+                  className="w-full p-3 bg-black/50 backdrop-blur-xl border border-white/10 text-white rounded-xl text-sm focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/50 focus:outline-none transition-all"
                   value={newTaskDesc}
                   onChange={(e) => setNewTaskDesc(e.target.value)}
                 />
@@ -408,11 +408,11 @@ export default function TimelineTab({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
+                  <label className="block text-xs font-mono font-semibold text-white/60 uppercase mb-1">
                     Fase / Semana Estimada
                   </label>
                   <select
-                    className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                    className="w-full p-3 bg-black/50 backdrop-blur-xl border border-white/10 text-white rounded-xl text-sm focus:ring-2 focus:ring-orange-500/50 focus:outline-none transition-all"
                     value={newTaskWeek}
                     onChange={(e) => setNewTaskWeek(parseInt(e.target.value))}
                   >
@@ -426,14 +426,14 @@ export default function TimelineTab({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
+                  <label className="block text-xs font-mono font-semibold text-white/60 uppercase mb-1">
                     Duración Estimada (Días)
                   </label>
                   <input
                     type="number"
                     min="1"
                     max="45"
-                    className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                    className="w-full p-3 bg-black/50 backdrop-blur-xl border border-white/10 text-white rounded-xl text-sm focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500/50 focus:outline-none transition-all"
                     value={newTaskDuration}
                     onChange={(e) => setNewTaskDuration(parseInt(e.target.value) || 1)}
                   />
@@ -441,11 +441,11 @@ export default function TimelineTab({
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-semibold text-slate-400 uppercase mb-1">
+                <label className="block text-xs font-mono font-semibold text-white/60 uppercase mb-1">
                   Frente Autónomo Encargado
                 </label>
                 <select
-                  className="w-full p-3 bg-slate-950 border border-dark-800 text-slate-200 rounded-none text-sm focus:ring-1 focus:ring-orange-500 focus:outline-none"
+                  className="w-full p-3 bg-black/50 backdrop-blur-xl border border-white/10 text-white rounded-xl text-sm focus:ring-2 focus:ring-orange-500/50 focus:outline-none transition-all"
                   value={newTaskWf}
                   onChange={(e) => setNewTaskWf(e.target.value)}
                 >
@@ -463,24 +463,24 @@ export default function TimelineTab({
                   id="newTaskCritical"
                   checked={newTaskCritical}
                   onChange={(e) => setNewTaskCritical(e.target.checked)}
-                  className="w-4 h-4 bg-slate-950 border-dark-800 text-orange-600 focus:ring-orange-500 rounded-none"
+                  className="w-4 h-4 bg-black/50 border border-white/10 text-orange-500 focus:ring-orange-500 rounded-xl"
                 />
                 <label htmlFor="newTaskCritical" className="text-xs font-mono font-bold uppercase text-red-400 flex items-center gap-1 cursor-pointer">
                   <AlertTriangle className="w-3.5 h-3.5" /> ¿Es parte de la Ruta Crítica de la obra?
                 </label>
               </div>
 
-              <div className="pt-4 border-t border-slate-800 flex justify-end gap-3">
+              <div className="pt-4 border-t border-white/10 flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setShowAddTask(false)}
-                  className="px-4 py-2 border border-dark-800 rounded-none text-xs font-mono uppercase font-bold text-slate-400 hover:bg-dark-800 transition-colors"
+                  className="px-4 py-2 border border-white/10 rounded-xl text-xs font-mono uppercase font-bold text-white/60 hover:bg-white/5 transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-primary hover:bg-orange-700 text-white rounded-none text-xs font-mono font-black uppercase tracking-wider transition-colors"
+                  className="px-5 py-2.5 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-white rounded-xl text-xs font-mono font-black uppercase tracking-wider transition-all shadow-lg shadow-orange-500/30"
                 >
                   Guardar Partida
                 </button>

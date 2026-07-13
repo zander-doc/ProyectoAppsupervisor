@@ -128,13 +128,13 @@ export default function WeatherTab({
       {/* Grid Superior: Control Climático y Ubicación de la Obra */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Panel de Control de Simulación Climática */}
-        <div className="lg:col-span-2 bg-dark-900 border border-slate-800 rounded-none p-6 shadow-sm space-y-6 flex flex-col justify-between">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div className="lg:col-span-2 relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl rounded-2xl p-6 shadow-xl border border-white/10 flex flex-col justify-between">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
             <div>
               <h3 className="font-display font-black text-lg text-white uppercase tracking-tight">
                 Coordinador de Trabajo Clima-Consciente
               </h3>
-              <p className="text-xs text-slate-500 font-mono">
+              <p className="text-xs text-white/60 font-mono">
                 Ajusta las variables climáticas de Villa de Cura para ver las recomendaciones del plan operativo.
               </p>
             </div>
@@ -142,53 +142,53 @@ export default function WeatherTab({
             {/* Variables de control */}
             <div className="flex flex-wrap items-center gap-4">
               {/* Horario */}
-              <div className="flex bg-slate-950 p-1 rounded-none border border-slate-800">
+              <div className="flex bg-black/30 p-1 rounded-xl border border-white/10">
                 <button
                   onClick={() => onSetTimeOfDay('Morning')}
-                  className={`px-3 py-1.5 rounded-none text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all ${
                     timeOfDay === 'Morning'
-                      ? 'bg-dark-800 text-white border-l-2 border-orange-500'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-white/10 text-white border-l-2 border-orange-500'
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
-                  <Sun className="w-3.5 h-3.5 text-primary" />
+                  <Sun className="w-3.5 h-3.5 text-orange-500" />
                   Mañana (7:00 AM)
                 </button>
                 <button
                   onClick={() => onSetTimeOfDay('Afternoon')}
-                  className={`px-3 py-1.5 rounded-none text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all ${
                     timeOfDay === 'Afternoon'
-                      ? 'bg-dark-800 text-white border-l-2 border-orange-500'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-white/10 text-white border-l-2 border-orange-500'
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
-                  <Clock className="w-3.5 h-3.5 text-orange-400" />
+                  <Clock className="w-3.5 h-3.5 text-orange-500" />
                   Tarde (12:30 PM)
                 </button>
               </div>
 
               {/* Clima */}
-              <div className="flex bg-slate-950 p-1 rounded-none border border-slate-800">
+              <div className="flex bg-black/30 p-1 rounded-xl border border-white/10">
                 <button
                   onClick={() => onSetWeather('Sunny')}
-                  className={`p-1.5 px-3 rounded-none text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all ${
-                    weather === 'Sunny' ? 'bg-primary text-white' : 'text-slate-400 hover:text-white'
+                  className={`p-1.5 px-3 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all ${
+                    weather === 'Sunny' ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/30' : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Soleado
                 </button>
                 <button
                   onClick={() => onSetWeather('Overcast')}
-                  className={`p-1.5 px-3 rounded-none text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all ${
-                    weather === 'Overcast' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
+                  className={`p-1.5 px-3 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all ${
+                    weather === 'Overcast' ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Nublado
                 </button>
                 <button
                   onClick={() => onSetWeather('Rainy')}
-                  className={`p-1.5 px-3 rounded-none text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all ${
-                    weather === 'Rainy' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                  className={`p-1.5 px-3 rounded-xl text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1 transition-all ${
+                    weather === 'Rainy' ? 'bg-blue-600/80 text-white' : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Lluvia
@@ -198,42 +198,42 @@ export default function WeatherTab({
           </div>
 
           {/* Recomendación Dinámica del Algoritmo */}
-          <div className={`p-5 rounded-none border flex items-start gap-4 transition-all duration-300 bg-slate-950/80 ${
+          <div className={`p-5 rounded-xl border flex items-start gap-4 transition-all duration-300 bg-black/30 ${
             weather === 'Rainy'
-              ? 'border-red-900 text-red-200'
+              ? 'border-red-500/30 text-red-200'
               : weather === 'Overcast'
-              ? 'border-amber-900 text-amber-200'
-              : 'border-slate-800 text-slate-200'
+              ? 'border-amber-500/30 text-amber-200'
+              : 'border-white/10 text-white/80'
           }`}>
-            <div className="p-3 bg-dark-900 border border-slate-800 rounded-none shrink-0">{advisory.icon}</div>
+            <div className="p-3 bg-white/5 border border-white/10 rounded-xl shrink-0">{advisory.icon}</div>
             <div className="space-y-1.5">
-              <h4 className="font-display font-black text-sm tracking-wide uppercase text-primary">
+              <h4 className="font-display font-black text-sm tracking-wide uppercase text-orange-500">
                 {advisory.title}
               </h4>
-              <p className="text-xs leading-relaxed text-slate-300">{advisory.text}</p>
+              <p className="text-xs leading-relaxed text-white/80">{advisory.text}</p>
             </div>
           </div>
         </div>
 
         {/* Ubicación en Tiempo Real (Google Maps) */}
-        <div className="bg-dark-900 border border-slate-800 rounded-none p-6 shadow-sm flex flex-col justify-between space-y-4">
-          <div className="border-b border-slate-800 pb-3 flex items-center justify-between">
+        <div className="relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl rounded-2xl p-6 shadow-xl border border-white/10 flex flex-col justify-between space-y-4">
+          <div className="border-b border-white/10 pb-3 flex items-center justify-between">
             <div>
               <h3 className="font-display font-bold text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-primary" />
+                <MapPin className="w-4 h-4 text-orange-500" />
                 Ubicación de la Obra
               </h3>
-              <p className="text-[10px] text-slate-500 font-mono">
+              <p className="text-[10px] text-white/60 font-mono">
                 Iglesia San Luis Rey, Villa de Cura
               </p>
             </div>
-            <span className="bg-emerald-950/50 text-emerald-400 border border-emerald-900 px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold uppercase tracking-wider animate-pulse">
+            <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded-xl text-[9px] font-mono font-bold uppercase tracking-wider animate-pulse">
               ● EN VIVO
             </span>
           </div>
 
           {/* Iframe del Mapa */}
-          <div className="relative w-full h-44 bg-slate-950 border border-slate-800">
+          <div className="relative w-full h-44 bg-black/30 border border-white/10 rounded-xl overflow-hidden">
             <iframe
               src={`https://maps.google.com/maps?q=Iglesia%20San%20Luis%20Rey%2C%20Villa%20de%20Cura%2C%20Aragua&t=${isSatellite ? 'k' : ''}&z=17&ie=UTF8&iwloc=&output=embed`}
               className="w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-500"
@@ -244,7 +244,7 @@ export default function WeatherTab({
             <div className="absolute top-2 right-2 flex gap-1.5">
               <button
                 onClick={() => setIsSatellite(!isSatellite)}
-                className="px-2 py-1 bg-dark-900/90 hover:bg-dark-800 border border-dark-800 text-[9px] font-mono font-bold uppercase text-white rounded-none cursor-pointer"
+                className="px-2 py-1 bg-white/5 hover:bg-white/10 border border-white/10 text-[9px] font-mono font-bold uppercase text-white rounded-xl cursor-pointer"
               >
                 {isSatellite ? 'Plano' : 'Satelital'}
               </button>
@@ -252,18 +252,18 @@ export default function WeatherTab({
           </div>
 
           {/* Datos Técnicos */}
-          <div className="grid grid-cols-2 gap-2 text-[10px] font-mono text-slate-400 bg-slate-950 p-3 border border-dark-850">
+          <div className="grid grid-cols-2 gap-2 text-[10px] font-mono text-white/60 bg-black/30 p-3 border border-white/10 rounded-xl">
             <div>
-              <span className="text-slate-500 block">COORDENADAS:</span>
-              <strong className="text-slate-300 font-bold">10.0236° N, 67.4854° W</strong>
+              <span className="text-white/40 block">COORDENADAS:</span>
+              <strong className="text-white/80 font-bold">10.0236° N, 67.4854° W</strong>
             </div>
             <div>
-              <span className="text-slate-500 block">ALTITUD:</span>
-              <strong className="text-slate-300 font-bold">522 m s. n. m.</strong>
+              <span className="text-white/40 block">ALTITUD:</span>
+              <strong className="text-white/80 font-bold">522 m s. n. m.</strong>
             </div>
-            <div className="col-span-2 border-t border-slate-900 pt-1.5 mt-1.5">
-              <span className="text-slate-500 block">ESTADO:</span>
-              <strong className="text-orange-400 font-black">REHABILITACIÓN PATRIMONIAL</strong>
+            <div className="col-span-2 border-t border-white/10 pt-1.5 mt-1.5">
+              <span className="text-white/40 block">ESTADO:</span>
+              <strong className="text-orange-500 font-black">REHABILITACIÓN PATRIMONIAL</strong>
             </div>
           </div>
 
@@ -272,7 +272,7 @@ export default function WeatherTab({
             href="https://maps.app.goo.gl/7Qs3pvP9g586VSKm7"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full bg-primary hover:bg-orange-700 active:scale-95 text-white text-center py-2 px-3 font-mono text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all border border-orange-500 cursor-pointer rounded-none"
+            className="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 active:scale-95 text-white text-center py-2 px-3 font-mono text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all border border-orange-500 cursor-pointer rounded-xl"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Abrir en Google Maps</span>
@@ -287,12 +287,12 @@ export default function WeatherTab({
             <h3 className="font-display font-black text-lg text-white uppercase tracking-tight">
               Frentes Autónomos de Trabajo ({workfronts.length})
             </h3>
-            <p className="text-xs text-slate-500 font-mono">
+            <p className="text-xs text-white/60 font-mono">
               Monitoreo diario de personal, localización operativa y cumplimiento de políticas de seguridad.
             </p>
           </div>
-          <div className="flex items-center gap-1.5 text-xs bg-slate-950 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-none font-mono">
-            <Users className="w-4 h-4 text-primary" />
+          <div className="flex items-center gap-1.5 text-xs bg-black/30 text-white/80 border border-white/10 px-3 py-1.5 rounded-xl font-mono">
+            <Users className="w-4 h-4 text-orange-500" />
             <span>Total Mano Obra: <strong className="text-white font-bold">{workfronts.reduce((acc, curr) => acc + curr.workersCount, 0)}</strong></span>
           </div>
         </div>
@@ -312,38 +312,38 @@ export default function WeatherTab({
             return (
               <div
                 key={wf.id}
-                className={`bg-dark-900 border rounded-none p-5 hover:bg-dark-900/90 transition-all duration-300 flex flex-col justify-between ${
-                  hasViolation ? 'border-red-600 ring-1 ring-red-500/20' : 'border-dark-850'
+                className={`relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 flex flex-col justify-between ${
+                  hasViolation ? 'ring-1 ring-red-500/30' : ''
                 }`}
               >
                 {/* Cabecera del Frente */}
-                <div className="flex items-start justify-between gap-4 border-b border-dark-850 pb-3">
+                <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3">
                   <div className="space-y-1">
                     <h4 className="font-display font-black text-white text-base uppercase tracking-tight">{wf.name}</h4>
-                    <p className="text-xs text-slate-400 flex items-center gap-1">
-                      <Briefcase className="w-3.5 h-3.5 text-primary" />
-                      Líder de Frente: <strong className="text-slate-300">{wf.leader}</strong>
+                    <p className="text-xs text-white/60 flex items-center gap-1">
+                      <Briefcase className="w-3.5 h-3.5 text-orange-500" />
+                      Líder de Frente: <strong className="text-white/80">{wf.leader}</strong>
                     </p>
-                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-mono font-bold uppercase mt-1 ${
+                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-xl text-[10px] font-mono font-bold uppercase mt-1 ${
                       wf.location === 'exterior'
-                        ? 'bg-amber-950/50 text-amber-400 border border-amber-900'
+                        ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
                         : wf.location === 'interior'
-                        ? 'bg-sky-950/50 text-sky-450 border border-sky-900'
-                        : 'bg-indigo-950/50 text-indigo-400 border border-indigo-900'
+                        ? 'bg-sky-500/20 text-sky-400 border border-sky-500/30'
+                        : 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30'
                     }`}>
                       <MapPin className="w-3 h-3" /> Zona: {wf.location.toUpperCase()}
                     </span>
                   </div>
 
                   <div className="text-right">
-                    <span className={`px-2.5 py-1 rounded-none text-[10px] font-mono font-bold uppercase ${
+                    <span className={`px-2.5 py-1 rounded-xl text-[10px] font-mono font-bold uppercase ${
                       wf.status === 'active'
-                        ? 'bg-emerald-950 text-emerald-400 border border-emerald-900'
+                        ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                         : wf.status === 'on_standby'
-                        ? 'bg-amber-950 text-amber-400 border border-amber-900 animate-pulse'
+                        ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30 animate-pulse'
                         : wf.status === 'paused'
-                        ? 'bg-red-950 text-red-400 border border-red-900'
-                        : 'bg-slate-950 text-slate-400 border border-dark-850'
+                        ? 'bg-red-500/20 text-red-400 border border-red-500/30'
+                        : 'bg-white/5 text-white/60 border border-white/10'
                     }`}>
                       {wf.status === 'active'
                         ? 'Operativo'
@@ -354,12 +354,12 @@ export default function WeatherTab({
                         : 'Completado'}
                     </span>
                     <div className="mt-2.5 flex items-center gap-1.5 justify-end">
-                      <label className="text-[10px] font-mono text-slate-500">Trabajadores:</label>
+                      <label className="text-[10px] font-mono text-white/40">Trabajadores:</label>
                       <input
                         type="number"
                         min="1"
                         max="20"
-                        className="w-12 text-center p-1 bg-slate-950 border border-slate-800 text-slate-200 rounded-none text-xs font-mono font-bold focus:ring-1 focus:ring-orange-500"
+                        className="w-12 text-center p-1 bg-black/30 border border-white/10 text-white rounded-xl text-xs font-mono font-bold focus:ring-2 focus:ring-orange-500/50"
                         value={wf.workersCount}
                         onChange={(e) => handleUpdateWorkers(wf.id, parseInt(e.target.value) || 1)}
                       />
@@ -370,16 +370,16 @@ export default function WeatherTab({
                 {/* Checklist de Seguridad de Campo */}
                 <div className="py-4 space-y-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono uppercase font-bold text-slate-400 flex items-center gap-1">
-                      <Shield className="w-4 h-4 text-primary" />
+                    <span className="font-mono uppercase font-bold text-white/60 flex items-center gap-1">
+                      <Shield className="w-4 h-4 text-orange-500" />
                       Seguridad de Campo
                     </span>
-                    <span className={`font-mono font-bold px-1.5 py-0.5 rounded-none text-[10px] border ${
+                    <span className={`font-mono font-bold px-1.5 py-0.5 rounded-xl text-[10px] border ${
                       safetyPct === 100
-                        ? 'bg-emerald-950/60 text-emerald-400 border-emerald-900'
+                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
                         : safetyPct >= 50
-                        ? 'bg-amber-950/60 text-amber-400 border-amber-900'
-                        : 'bg-red-950/60 text-red-400 border-red-900'
+                        ? 'bg-amber-500/20 text-amber-400 border-amber-500/30'
+                        : 'bg-red-500/20 text-red-400 border-red-500/30'
                     }`}>
                       {safetyPct}% Seguro
                     </span>
@@ -389,10 +389,10 @@ export default function WeatherTab({
                     {/* EPP Basico - para todos */}
                     <button
                       onClick={() => handleToggleSafety(wf.id, 'eppBasico')}
-                      className={`px-3 py-1.5 rounded-none text-[10px] font-mono font-bold uppercase border flex items-center gap-1 transition-all ${
+                      className={`px-3 py-1.5 rounded-xl text-[10px] font-mono font-bold uppercase border flex items-center gap-1 transition-all ${
                         safety.eppBasico
-                          ? 'bg-primary text-white border-orange-600'
-                          : 'bg-slate-950 text-slate-500 border-dark-850 hover:border-slate-800'
+                          ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white border-orange-500 shadow-lg shadow-orange-500/30'
+                          : 'bg-black/30 text-white/60 border border-white/10 hover:bg-white/5'
                       }`}
                     >
                       {safety.eppBasico && <Check className="w-3 h-3 text-emerald-400 font-bold" />}
@@ -404,10 +404,10 @@ export default function WeatherTab({
                       <>
                         <button
                           onClick={() => handleToggleSafety(wf.id, 'arnes')}
-                          className={`px-3 py-1.5 rounded-none text-[10px] font-mono font-bold uppercase border flex items-center gap-1 transition-all ${
+                          className={`px-3 py-1.5 rounded-xl text-[10px] font-mono font-bold uppercase border flex items-center gap-1 transition-all ${
                             safety.arnes
-                              ? 'bg-primary text-white border-orange-600'
-                              : 'bg-slate-950 text-slate-500 border-dark-850 hover:border-slate-800'
+                              ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white border-orange-500 shadow-lg shadow-orange-500/30'
+                              : 'bg-black/30 text-white/60 border border-white/10 hover:bg-white/5'
                           }`}
                         >
                           {safety.arnes && <Check className="w-3 h-3 text-emerald-400 font-bold" />}
@@ -415,10 +415,10 @@ export default function WeatherTab({
                         </button>
                         <button
                           onClick={() => handleToggleSafety(wf.id, 'lineaDeVida')}
-                          className={`px-3 py-1.5 rounded-none text-[10px] font-mono font-bold uppercase border flex items-center gap-1 transition-all ${
+                          className={`px-3 py-1.5 rounded-xl text-[10px] font-mono font-bold uppercase border flex items-center gap-1 transition-all ${
                             safety.lineaDeVida
-                              ? 'bg-primary text-white border-orange-600'
-                              : 'bg-slate-950 text-slate-500 border-dark-850 hover:border-slate-800'
+                              ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white border-orange-500 shadow-lg shadow-orange-500/30'
+                              : 'bg-black/30 text-white/60 border border-white/10 hover:bg-white/5'
                           }`}
                         >
                           {safety.lineaDeVida && <Check className="w-3 h-3 text-emerald-400 font-bold" />}
@@ -431,10 +431,10 @@ export default function WeatherTab({
                     {needsLoto && (
                       <button
                         onClick={() => handleToggleSafety(wf.id, 'loto')}
-                        className={`px-3 py-1.5 rounded-none text-[10px] font-mono font-bold uppercase border flex items-center gap-1 transition-all ${
+                        className={`px-3 py-1.5 rounded-xl text-[10px] font-mono font-bold uppercase border flex items-center gap-1 transition-all ${
                           safety.loto
-                            ? 'bg-primary text-white border-orange-600'
-                            : 'bg-slate-950 text-slate-500 border-dark-850 hover:border-slate-800'
+                            ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white border-orange-500 shadow-lg shadow-orange-500/30'
+                            : 'bg-black/30 text-white/60 border border-white/10 hover:bg-white/5'
                         }`}
                       >
                         {safety.loto && <Check className="w-3 h-3 text-emerald-400 font-bold" />}
@@ -445,11 +445,11 @@ export default function WeatherTab({
                 </div>
 
                 {/* Alertas Críticas de Seguridad y Acciones de Estado */}
-                <div className="pt-3 border-t border-dark-850 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div className="pt-3 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
                   {/* Alerta de violación */}
                   <div className="flex-1">
                     {hasViolation && (
-                      <div className="flex items-center gap-1.5 text-[10px] text-red-400 font-bold font-mono bg-red-950/40 border border-red-900 p-2 rounded-none animate-pulse">
+                      <div className="flex items-center gap-1.5 text-[10px] text-red-400 font-bold font-mono bg-red-500/20 border border-red-500/30 p-2 rounded-xl animate-pulse">
                         <AlertTriangle className="w-4 h-4 text-red-500" />
                         <span>
                           {heightsViolation
@@ -459,7 +459,7 @@ export default function WeatherTab({
                       </div>
                     )}
                     {!hasViolation && safetyPct === 100 && wf.status === 'active' && (
-                      <div className="flex items-center gap-1 text-[10px] text-emerald-400 font-bold font-mono bg-emerald-950/40 border border-emerald-900 p-2 rounded-none">
+                      <div className="flex items-center gap-1 text-[10px] text-emerald-400 font-bold font-mono bg-emerald-500/20 border border-emerald-500/30 p-2 rounded-xl">
                         <ShieldCheck className="w-4 h-4 text-emerald-500" />
                         <span>Frente 100% Seguro. Cumple normativa.</span>
                       </div>
@@ -470,30 +470,30 @@ export default function WeatherTab({
                   <div className="flex items-center gap-1.5 self-end">
                     <button
                       onClick={() => handleUpdateStatus(wf.id, 'active')}
-                      className={`p-1 px-2.5 text-[10px] font-mono font-bold uppercase rounded-none transition-colors ${
+                      className={`p-1 px-2.5 text-[10px] font-mono font-bold uppercase rounded-xl transition-all ${
                         wf.status === 'active'
-                          ? 'bg-primary text-white'
-                          : 'bg-slate-950 text-slate-400 border border-dark-850 hover:bg-dark-800'
+                          ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/30'
+                          : 'bg-black/30 text-white/60 border border-white/10 hover:bg-white/5'
                       }`}
                     >
                       Operar
                     </button>
                     <button
                       onClick={() => handleUpdateStatus(wf.id, 'on_standby')}
-                      className={`p-1 px-2.5 text-[10px] font-mono font-bold uppercase rounded-none transition-colors ${
+                      className={`p-1 px-2.5 text-[10px] font-mono font-bold uppercase rounded-xl transition-all ${
                         wf.status === 'on_standby'
-                          ? 'bg-amber-600 text-slate-950'
-                          : 'bg-slate-950 text-slate-400 border border-dark-850 hover:bg-dark-800'
+                          ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                          : 'bg-black/30 text-white/60 border border-white/10 hover:bg-white/5'
                       }`}
                     >
                       Pausar
                     </button>
                     <button
                       onClick={() => handleUpdateStatus(wf.id, 'completed')}
-                      className={`p-1 px-2.5 text-[10px] font-mono font-bold uppercase rounded-none transition-colors ${
+                      className={`p-1 px-2.5 text-[10px] font-mono font-bold uppercase rounded-xl transition-all ${
                         wf.status === 'completed'
-                          ? 'bg-slate-700 text-slate-300'
-                          : 'bg-slate-950 text-slate-400 border border-dark-850 hover:bg-dark-800'
+                          ? 'bg-white/5 text-white/60 border border-white/10'
+                          : 'bg-black/30 text-white/60 border border-white/10 hover:bg-white/5'
                       }`}
                     >
                       Culminar

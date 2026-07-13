@@ -13,9 +13,10 @@ import { CanvasItem, Workfront, Task, Risk, Material, DailyReport, Obra } from '
 import CanvasTab from './components/CanvasTab';
 import TimelineTab from './components/TimelineTab';
 import WeatherTab from './components/WeatherTab';
-import RisksTab from './components/RisksTab';
+// import RisksTab from './components/RisksTab';
 import MaterialsTab from './components/MaterialsTab';
 import DailyLogTab from './components/DailyLogTab';
+import ErrorBoundary from './components/ErrorBoundary';
 import ManualTab from './components/ManualTab';
 import ExportFichaModal from './components/ExportFichaModal';
 import Sidebar, { TabKey } from './components/Sidebar';
@@ -204,7 +205,10 @@ export default function App() {
         setEngineerName(obra.supervisor || 'Ing. Residente');
         setSignatureInput(obra.supervisor || 'Ing. Residente');
       } else {
+        console.warn("Obra no encontrada para el ID:", activeObraId);
         setActiveObra(null);
+        // Limpiar el localStorage corrupto para forzar un reset
+        localStorage.removeItem('vc_active_obra_id');
       }
       setIsDbLoading(false);
     });
@@ -310,6 +314,26 @@ export default function App() {
     }
 
     updateObra(activeObraId, { logs: updatedLogs, tasks: updatedTasks }).catch(console.error);
+  };
+
+  const handleUpdateDailyLog = (updatedLog: DailyReport) => {
+    if (!isAdmin) {
+      showAdminRequiredToast();
+      return;
+    }
+    const updatedLogs = logs.map((log) => 
+      log.id === updatedLog.id ? updatedLog : log
+    );
+    updateObra(activeObraId, { logs: updatedLogs }).catch(console.error);
+  };
+
+  const handleDeleteDailyLog = (logId: string) => {
+    if (!isAdmin) {
+      showAdminRequiredToast();
+      return;
+    }
+    const updatedLogs = logs.filter((log) => log.id !== logId);
+    updateObra(activeObraId, { logs: updatedLogs }).catch(console.error);
   };
 
   const handleSaveSignature = () => {
@@ -463,8 +487,29 @@ export default function App() {
     );
   }
 
+  // Fallback: Proyecto no encontrado
+  if (!activeObra && !isDbLoading) {
+    return (
+      <div className="min-h-screen bg-black flex flex-col items-center justify-center p-8 text-center">
+        <div className="bg-white/5 backdrop-blur-xl border border-orange-500/30 rounded-2xl p-8 max-w-md shadow-2xl shadow-orange-500/10">
+          <h2 className="text-2xl font-black text-orange-400 uppercase mb-4">Proyecto No Encontrado</h2>
+          <p className="text-white/70 mb-6">El ID del proyecto almacenado localmente no es válido o el proyecto fue eliminado.</p>
+          <button 
+            onClick={() => {
+              localStorage.removeItem('vc_active_obra_id');
+              window.location.reload();
+            }}
+            className="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-orange-500/30 transition-all duration-300 hover:scale-105"
+          >
+            Restablecer y Seleccionar Proyecto
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-dark-950 font-sans text-slate-200 flex antialiased overflow-hidden">
+       <div className="min-h-screen bg-gradient-to-br from-black via-slate-950 to-black font-sans text-white/90 flex antialiased overflow-hidden">
       <Sidebar
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -486,14 +531,14 @@ export default function App() {
 
 
       {/* Header Superior Principal */}
-      <header className="bg-dark-900 text-slate-200 border-b border-dark-800 shadow-xl p-4 sm:p-6">
+      <header className="sticky top-0 z-30 bg-black/80 backdrop-blur-xl border-b border-white/10 mb-8 p-4 sm:p-6">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-4">
             <div className="flex flex-col">
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setSidebarMobileOpen(!sidebarMobileOpen)}
-                  className="lg:hidden p-2 -ml-2 text-slate-400 hover:text-white hover:bg-dark-800 rounded-md transition-colors"
+                  className="lg:hidden p-2 -ml-2 text-white/60 hover:text-white hover:bg-white/5 rounded-md transition-colors"
                   aria-label="Abrir menú"
                 >
                   <Menu className="w-5 h-5" />
@@ -502,11 +547,11 @@ export default function App() {
                   Project Canvas v2.0 — Multi-Obra Real-Time
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tighter leading-none font-display flex items-center gap-2 uppercase">
-                <Target className="w-8 h-8 text-primary shrink-0" />
+              <h1 className="text-3xl font-black bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent uppercase tracking-tight flex items-center gap-2">
+                <Target className="w-8 h-8 text-orange-500 shrink-0" />
                 {activeObra?.name || 'REHABILITACIÓN CAPILLA VILLA DE CURA'}
               </h1>
-              <p className="text-slate-400 text-sm mt-2 max-w-xl">
+              <p className="text-white/60 text-sm mt-2 max-w-xl">
                 Optimización estructural, climática y estética bajo estándares de ingeniería civil.
               </p>
             </div>
@@ -790,75 +835,80 @@ export default function App() {
 
 
       {/* Panel de KPIs Generales */}
-      <section className="bg-dark-900/40 text-slate-200 py-6 border-b border-slate-800 relative overflow-hidden shrink-0">
+      <section className="relative overflow-hidden shrink-0 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             
             {/* KPI 1: Progreso Total */}
-            <div className="bg-dark-800/50 p-4 border-l-4 border-orange-500 flex flex-col justify-between">
-              <div className="flex items-center justify-between text-slate-400 mb-1">
+            <div className="relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 hover:scale-[1.02]">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+              <div className="flex items-center justify-between text-white/60 mb-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Avance Físico</span>
-                <Activity className="w-4 h-4 text-primary" />
+                <Activity className="w-4 h-4 text-orange-500" />
               </div>
               <div className="mt-1">
                 <span className="font-display font-extrabold text-2xl text-white">{progressPct}%</span>
-                <div className="w-full bg-slate-950 rounded-none h-1.5 mt-2 overflow-hidden">
-                  <div className="bg-orange-500 h-full transition-all duration-1000" style={{ width: `${progressPct}%` }} />
+                <div className="w-full bg-black/30 rounded-xl h-1.5 mt-2 overflow-hidden">
+                  <div className="bg-gradient-to-r from-orange-500 to-orange-600 h-full transition-all duration-1000" style={{ width: `${progressPct}%` }} />
                 </div>
               </div>
             </div>
 
             {/* KPI 2: Días Transcurridos */}
-            <div className="bg-dark-800/50 p-4 border-l-4 border-slate-600 flex flex-col justify-between">
-              <div className="flex items-center justify-between text-slate-400 mb-1">
+            <div className="relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 hover:scale-[1.02]">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+              <div className="flex items-center justify-between text-white/60 mb-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Plazo Restante</span>
-                <Calendar className="w-4 h-4 text-slate-400" />
+                <Calendar className="w-4 h-4 text-white/60" />
               </div>
               <div className="mt-1">
                 <span className="font-display font-extrabold text-2xl text-white">{(parseInt(activeObra?.deadline || '45') || 45) - currentDay} Días</span>
-                <p className="text-[9px] text-slate-500 mt-2 font-mono uppercase">
+                <p className="text-[9px] text-white/60 mt-2 font-mono uppercase">
                   {currentDay >= (parseInt(activeObra?.deadline || '45') || 45) ? '⚠️ Plazo Agotado' : 'Dentro del Plazo'}
                 </p>
               </div>
             </div>
 
             {/* KPI 3: Mano de Obra Activa */}
-            <div className="bg-dark-800/50 p-4 border-l-4 border-slate-600 flex flex-col justify-between">
-              <div className="flex items-center justify-between text-slate-400 mb-1">
+            <div className="relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 hover:scale-[1.02]">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+              <div className="flex items-center justify-between text-white/60 mb-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Mano de Obra</span>
-                <Users className="w-4 h-4 text-slate-400" />
+                <Users className="w-4 h-4 text-white/60" />
               </div>
               <div className="mt-1">
                 <span className="font-display font-extrabold text-2xl text-white">{totalWorkers} Operarios</span>
-                <p className="text-[9px] text-slate-500 mt-2 font-mono uppercase">Frentes Activos</p>
+                <p className="text-[9px] text-white/60 mt-2 font-mono uppercase">Frentes Activos</p>
               </div>
             </div>
 
             {/* KPI 4: Riesgos Activos */}
-            <div className="bg-dark-800/50 p-4 border-l-4 border-red-500 flex flex-col justify-between">
-              <div className="flex items-center justify-between text-slate-400 mb-1">
+            <div className="relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 hover:scale-[1.02]">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+              <div className="flex items-center justify-between text-white/60 mb-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider font-semibold text-red-400">Riesgos Críticos</span>
                 <AlertTriangle className="w-4 h-4 text-red-500 animate-pulse" />
               </div>
               <div className="mt-1">
-                <span className={`font-display font-extrabold text-2xl ${activeCriticalRisks > 0 ? 'text-red-500' : 'text-slate-300'}`}>
+                <span className={`font-display font-extrabold text-2xl ${activeCriticalRisks > 0 ? 'text-red-500' : 'text-white/80'}`}>
                   {activeCriticalRisks} Activos
                 </span>
-                <p className="text-[9px] text-slate-500 mt-2 font-mono uppercase">
+                <p className="text-[9px] text-white/60 mt-2 font-mono uppercase">
                   {activeCriticalRisks === 0 ? '✓ CONTROLADO' : '⚠️ REVISIÓN REQUERIDA'}
                 </p>
               </div>
             </div>
 
             {/* KPI 5: Control de Calidad */}
-            <div className="bg-dark-800/50 p-4 border-l-4 border-slate-600 flex flex-col justify-between col-span-2 md:col-span-1">
-              <div className="flex items-center justify-between text-slate-400 mb-1">
+            <div className="relative overflow-hidden bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 hover:scale-[1.02] col-span-2 md:col-span-1">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+              <div className="flex items-center justify-between text-white/60 mb-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Criterios OyM</span>
-                <Award className="w-4 h-4 text-slate-400" />
+                <Award className="w-4 h-4 text-white/60" />
               </div>
               <div className="mt-1">
                 <span className="font-display font-extrabold text-2xl text-white">{criteriaProgressPct}%</span>
-                <p className="text-[9px] text-slate-500 mt-2 font-mono uppercase">
+                <p className="text-[9px] text-white/60 mt-2 font-mono uppercase">
                   {verifiedCriteria} de {qualityCriteria.length} aprobados
                 </p>
               </div>
@@ -896,26 +946,30 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'risks' && (
+        {/* {activeTab === 'risks' && (
           <RisksTab
             risks={risks}
             onUpdateRisks={handleUpdateRisks}
             qualityCriteria={qualityCriteria}
             onUpdateCriteria={handleUpdateQualityCriteria}
           />
-        )}
+        )} */}
 
         {activeTab === 'materials' && (
           <MaterialsTab materials={materials} onUpdateMaterials={handleUpdateMaterials} />
         )}
 
         {activeTab === 'logs' && (
-          <DailyLogTab
-            logs={logs}
-            onAddLog={handleAddDailyLog}
-            tasks={tasks}
-            currentDay={currentDay}
-          />
+          <ErrorBoundary>
+            <DailyLogTab
+              logs={logs}
+              onAddLog={handleAddDailyLog}
+              onUpdateLog={handleUpdateDailyLog}
+              onDeleteLog={handleDeleteDailyLog}
+              tasks={tasks}
+              currentDay={currentDay}
+            />
+          </ErrorBoundary>
         )}
 
         {activeTab === 'manual' && (

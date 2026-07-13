@@ -76,21 +76,21 @@ export default function Sidebar({
         />
       )}
 
-      <aside
-        className={`
-          fixed lg:static inset-y-0 left-0 z-40
-          bg-dark-950 border-r border-dark-800
-          flex flex-col
-          transition-all duration-300 ease-in-out
-          ${collapsed ? 'w-20' : 'w-64'}
-          ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
-        `}
-      >
-        {/* Logo / Marca */}
-        <div className="h-16 flex items-center gap-3 px-4 border-b border-dark-800 shrink-0">
-          <div className="w-9 h-9 bg-primary rounded-lg flex items-center justify-center shrink-0 shadow-lg shadow-primary/20">
-            <HardHat className="w-5 h-5 text-white" />
-          </div>
+       <aside
+         className={`
+           fixed lg:static inset-y-0 left-0 z-40
+           bg-gradient-to-b from-black via-slate-950 to-black border-r border-white/10
+           flex flex-col
+           transition-all duration-300 ease-in-out
+           ${collapsed ? 'w-20' : 'w-64'}
+           ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+         `}
+       >
+         {/* Logo / Marca */}
+         <div className="h-16 flex items-center gap-3 px-4 border-b border-white/10 shrink-0">
+           <div className="w-12 h-12 rounded-xl overflow-hidden border-2 border-orange-500/30 shadow-lg shadow-orange-500/20 bg-white/5">
+             <img src="/logo.png" alt="Project Canvas" className="w-full h-full object-cover" />
+           </div>
           {!collapsed && (
             <div className="overflow-hidden">
               <p className="text-white font-display font-bold text-sm leading-tight truncate">
@@ -122,31 +122,31 @@ export default function Sidebar({
                 onClick={() => handleSelect(item.key)}
                 title={collapsed ? item.label : undefined}
                 className={`
-                  w-full flex items-center gap-3 px-3 py-2.5 rounded-lg
+                  w-full flex items-center gap-3 px-4 py-3 rounded-xl
                   font-mono text-xs font-bold uppercase tracking-wider
-                  transition-all cursor-pointer group
+                  transition-all duration-300 group relative
                   ${collapsed ? 'justify-center' : ''}
                   ${
                     isActive
-                      ? 'bg-primary/15 text-primary border border-primary/30'
-                      : 'text-slate-400 hover:text-white hover:bg-dark-800 border border-transparent'
+                      ? 'bg-orange-500/20 border border-orange-500/40 text-orange-400 shadow-lg shadow-orange-500/20'
+                      : 'text-white/60 hover:bg-white/5 hover:text-white border border-transparent hover:border-white/10'
                   }
                 `}
               >
                 <Icon
-                  className={`w-5 h-5 shrink-0 ${isActive ? 'text-primary' : 'text-slate-500 group-hover:text-slate-300'}`}
+                  className={`w-5 h-5 shrink-0 ${isActive ? 'text-orange-400' : 'text-white/50 group-hover:text-white/80'}`}
                 />
                 {!collapsed && (
                   <span className="flex-1 text-left truncate">{item.label}</span>
                 )}
                 {!collapsed && item.key === 'logs' && logsCount > 0 && (
-                  <span className="bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                  <span className="bg-orange-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
                     {logsCount}
                   </span>
                 )}
                 {!collapsed && (
                   <span
-                    className={`text-[10px] font-mono ${isActive ? 'text-primary/70' : 'text-slate-600'}`}
+                    className={`text-[10px] font-mono ${isActive ? 'text-orange-400/70' : 'text-white/40'}`}
                   >
                     {item.code}
                   </span>
